@@ -21,6 +21,7 @@ page_head('TydalWorks: IT software that keeps you ahead of the swell',
       </ul>
     </div>
     <div class="suite" aria-hidden="true">
+      <span class="ripple"></span><span class="ripple" style="--d:1"></span><span class="ripple" style="--d:2"></span>
       <div class="suite-hub"><img src="<?= mark('master', 'dark') ?>" alt=""></div>
       <?php $i = 0; foreach ($P as $s => $p): if ($s === 'hub') continue; ?>
         <span class="orb" style="--i:<?= $i++ ?>"><img src="<?= u("logos/$s/TydalWorks-{$p['name']}-app-icon.svg") ?>" alt=""></span>

@@ -108,7 +108,7 @@ h2 .wm{font-size:inherit}
 .suite::after{inset:30%;border-style:solid;border-color:rgba(45,212,191,.14)}
 .suite-hub{position:absolute;inset:36%;display:grid;place-items:center}
 .suite-hub img{width:100%;height:auto}
-.orb{--a:calc(var(--i) * 40deg - 90deg);position:absolute;width:15%;aspect-ratio:1;left:calc(50% + 38% * cos(var(--a)) - 7.5%);top:calc(50% + 38% * sin(var(--a)) - 7.5%)}
+.orb{--a:calc(var(--i) * 40deg - 90deg + var(--spin));position:absolute;width:15%;aspect-ratio:1;left:calc(50% + 38% * cos(var(--a)) - 7.5%);top:calc(50% + 38% * sin(var(--a)) - 7.5%)}
 .orb img{width:100%;height:100%;border-radius:24%;box-shadow:0 10px 24px -8px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.12)}
 
 /* Category strip */
@@ -316,3 +316,20 @@ h2 .wm{font-size:inherit}
   .btn-lg{padding:13px 20px}
 }
 .phero .small{margin-top:16px}
+
+/* Dial motion: the products orbit the master mark, the inner ring turns the other way,
+   and tide ripples spread from the centre. Off for prefers-reduced-motion (rule at the top). */
+@property --spin{syntax:'<angle>';inherits:true;initial-value:0deg}
+.suite{animation:tw-spin 90s linear infinite}
+.suite:hover{animation-play-state:paused}
+.suite::before{animation:tw-turn 120s linear infinite reverse}
+@keyframes tw-spin{to{--spin:360deg}}
+@keyframes tw-turn{to{transform:rotate(360deg)}}
+.orb img{transition:transform .25s ease,box-shadow .25s ease;animation:tw-bob 6s ease-in-out infinite;animation-delay:calc(var(--i) * -.66s)}
+.suite:hover .orb img{animation-play-state:paused}
+.orb:hover img{transform:scale(1.12);box-shadow:0 14px 30px -8px rgba(0,0,0,.6),0 0 0 2px var(--tw-crest)}
+@keyframes tw-bob{0%,100%{translate:0 0}50%{translate:0 -4px}}
+.suite-hub{animation:tw-breathe 5s ease-in-out infinite}
+@keyframes tw-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.ripple{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;margin:-17% 0 0 -17%;border-radius:50%;border:1.5px solid var(--tw-crest);opacity:0;pointer-events:none;animation:tw-ripple 6s ease-out infinite;animation-delay:calc(var(--d,0) * 2s)}
+@keyframes tw-ripple{0%{transform:scale(.9);opacity:.45}100%{transform:scale(2.6);opacity:0}}
