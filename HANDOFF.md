@@ -32,7 +32,7 @@ See `README.md` for the file map and how to run locally.
 ## 4. Going live (done 2026-12-14)
 **Live since 2026-12-14.** The old Desk copy was renamed to `~/tydalworks.com-old-desk`, this repo cloned into `~/tydalworks.com`, the web directory set to `tydalworks.com` (repo root), and the Cloudflare cache purged for tydalworks.com and www. Checked: every page 200; `/README.md`, `/inc/`, `/.git/HEAD`, `/cache/`, `/tools/`, `/products/nope/`, `/pricing.php` 404; company details load from the admin. **Rollback:** set the web directory back to `tydalworks.com-old-desk/public`.
 
-**Updating the live site:** merge to `main`, then on the server `cd ~/tydalworks.com && git checkout -- . && git pull`, then purge the Cloudflare cache for tydalworks.com if styles or images changed.
+**Updating the live site:** being moved to qsvr1's `twdeploy` like the product sites: every push to `main` is picked up within about a minute and deployed through a forced-command SSH key that only runs `cd ~/tydalworks.com && git checkout -- . && git pull --ff-only && sh deploy/post-deploy.sh` (`deploy/post-deploy.sh` creates `cache/` and fails if a PHP file has a syntax error), then a smoke test (`/`, `/products/`, `/pricing/`, `/contact/` 200; `/README.md`, `/inc/site.php`, `/.git/HEAD`, `/deploy/post-deploy.sh` not 200). Until that is set up, deploy by hand with the same command on the server. Purge the Cloudflare cache for tydalworks.com if styles or images changed.
 
 Original plan, kept for reference:
 Production updates are done on the server with `git checkout -- . && git pull` in the site's folder, never by uploading files.
@@ -50,10 +50,11 @@ After that, each approved change is merged to `main` and pulled on the server (o
 - Aubre to review all copy, especially features and FAQ for products not yet built, the plan lists on Pricing and the Security page claims.
 - Aubre to pick which products stay available before go-live, and confirm each product's address (`url`); review the copy in `inc/products.php` and the "Why TydalWorks" claims.
 - Pricing, contact form, terms and privacy pages (Desk has its own at desk.tydalworks.com).
-- Wire the site into the qsvr1 deploy runner (like the product sites) so merges to `main` go live without a manual pull.
+- Finish wiring the site into qsvr1's `twdeploy` (see §4): forced-command key on the site's server account, site entry on qsvr1.
 - Delete `~/tydalworks.com-old-desk` once it is no longer needed as a rollback (owner's call).
 
 ## 6. Session log
+- **2026-12-14:** Added `deploy/post-deploy.sh` and blocked `/deploy/` for the qsvr1 deploy runner.
 - **2026-12-14:** Merged PR #4 (closed #1 to #3). Switched tydalworks.com to this repo (see §4).
 - **2026-12-13 (late):** Full site: products menu and phone menu, Products/Solutions/Pricing/Security/About/Contact pages, richer product pages (tagline, six features, works-with, FAQ), category labels instead of "Available now", sitemap and robots, SEO tags. First preview saved on branch `site-v1b-preview-1`.
 - **2026-12-13:** Removed the hardcoded location; footer name, phone, address and emails now come from the platform admin's Company details (`inc/company.php`). All ten products set to available (Aubre decides before go-live). Built the first version of the site on branch `site-v1b`: home page, ten product pages, 404, `.htaccess`, preview builder. Moved the logo index from `README.md` to `logos/README.md`; new top README; added this file and `CLAUDE.md`.
