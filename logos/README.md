@@ -15,7 +15,7 @@ The master copy of the TydalWorks brand kit (v4, Dec 14, 2026: adds Sign). Every
 | Atlas | `logos/atlas/` | |
 | Flow | `logos/flow/` | |
 | Pulse | `logos/pulse/` | |
-| Sign | `logos/sign/` | Document signing (e-signatures); pen finishing a signature |
+| Sign | `logos/sign/` | Document signing (e-signatures); pen finishing a signature; also has `animation/` (signing) |
 
 ## Inside each product folder
 - `TydalWorks-<Product>-ocean.svg`: for light backgrounds
@@ -36,3 +36,7 @@ The master copy of the TydalWorks brand kit (v4, Dec 14, 2026: adds Sign). Every
 - Product name next to the mark: "TydalWorks <Product>", with "Works" in Tide Teal #0F766E on light and Crest #2DD4BF on dark.
 - Colors: `brand/colors/tydalworks-colors.css` and `.json`. Full guide: `brand/TydalWorks-Brand-Guide.pdf`. Product family sheet: `brand/overview/`.
 - Don't hotlink from GitHub: copy the folder into the product's own repo.
+
+## Sign animation (`logos/sign/animation/`)
+- `TydalWorks-Sign-sign-{ocean,dark}.svg`: the pen writes the signature left to right and stops at its place in the logo (3.0 s, plays once, holds on the logo)
+- `-loop.svg`: looping preview; `Video/` has MP4 and GIF; details in `animation/README.md`

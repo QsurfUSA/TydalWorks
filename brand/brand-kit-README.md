@@ -49,6 +49,7 @@ Product marks: Direction D (Vault's wave on every product, the product glyph cut
 - Gap: 1.5 units around the pen and the signature (finer than the 2.5 on other marks, to suit the thin pen and line).
 - Bars: everything below the signature, left of the tip, is trimmed away so the bars sit on it; bars 4 and 5 keep their full height.
 - Favicon: the ocean mark (the signature and nib details soften at 16 px; the pen still reads).
+- Animation: `Marks/Sign/Animation/` has the signing animation (pen writes the signature, handle wobbles; 3.0 s, light and dark, SVG, MP4, GIF); see its README.
 
 ## Lockups (mark + name), Option B
 `Lockups/` holds a horizontal lockup for every product, with the text outlined (no font needed): `TydalWorks-<Product>-lockup-ocean.svg` for light backgrounds and `-dark.svg` for navy, plus transparent PNGs at 128 and 512 px tall.
