@@ -86,7 +86,7 @@ function page_foot(): void { $P = $GLOBALS['TW_PRODUCTS']; $c = tw_company(); ?>
     </div>
     <div>
       <h4>Products</h4>
-      <ul class="foot-list">
+      <ul class="foot-list foot-products">
         <?php foreach ($P as $slug => $p): ?><li><a href="<?= product_url($slug) ?>"><?= e($p['name']) ?></a></li><?php endforeach; ?>
       </ul>
     </div>
@@ -107,11 +107,16 @@ function page_foot(): void { $P = $GLOBALS['TW_PRODUCTS']; $c = tw_company(); ?>
 </html>
 <?php }
 
+// "TydalWorks <Product>" in brand colors: "Tydal" ink, "Works" teal (Crest on dark), product name ink, never teal.
+function pname(string $slug): string {
+    return '<span class="pn"><b>Tydal</b><i>Works</i> <b>' . e($GLOBALS['TW_PRODUCTS'][$slug]['name']) . '</b></span>';
+}
+
 // Card for one product in a grid.
 function product_card(string $slug): void { $p = $GLOBALS['TW_PRODUCTS'][$slug]; ?>
 <a class="card" href="<?= product_url($slug) ?>">
   <img src="<?= mark($slug) ?>" alt="" width="56" height="56">
-  <span class="card-name">TydalWorks <?= e($p['name']) ?></span>
+  <span class="card-name"><?= pname($slug) ?></span>
   <span class="card-short"><?= e($p['short']) ?></span>
   <?php if ($p['status'] === 'live'): ?><span class="pill pill-live">Available now</span><?php else: ?><span class="pill">Coming soon</span><?php endif; ?>
 </a>

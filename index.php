@@ -49,7 +49,7 @@ page_head('TydalWorks: IT software that keeps you ahead of the swell',
   <div class="wrap band-in">
     <img src="<?= lockup('desk', 'dark') ?>" alt="TydalWorks Desk" class="band-lockup">
     <div>
-      <h2>TydalWorks Desk is available now</h2>
+      <h2><?= pname('desk') ?> is available now</h2>
       <p>Requests, SLAs, approvals, changes, assets and a self-service portal, ready for your first client today.</p>
     </div>
     <div class="actions">

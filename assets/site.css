@@ -116,3 +116,13 @@ p{margin:0 0 1em}
   .section{padding:56px 0}
 }
 .phero .small{margin-top:16px}
+
+/* Product names: "Tydal" ink bold, "Works" Tide Teal medium, product ink bold (brand kit, Option B) */
+.pn{font-family:var(--tw-font-display);letter-spacing:-.03em;white-space:nowrap}
+.pn b{font-weight:700;color:var(--tw-deep-navy)}
+.pn i{font-style:normal;font-weight:500;color:var(--tw-tide-teal)}
+.band .pn b,.foot .pn b{color:var(--tw-white)}
+.band .pn i,.foot .pn i{color:var(--tw-crest)}
+/* Product names in the footer list are white, never teal */
+.foot .foot-products a{color:var(--tw-white)}
+.foot .foot-products a:hover{color:var(--tw-crest)}

@@ -12,6 +12,7 @@ The same repo is the **master brand kit**: `logos/<product>/` for every product 
 ## 2. Decisions made
 - **Logos stay at `logos/`** so they are served at `tydalworks.com/logos/...`. The web directory is therefore the repo root, and `.htaccess` blocks `inc/`, `tools/`, `.git` and `*.md`.
 - **Header:** master mark (`logos/master/`) with the "Tydal" (Deep Navy, bold) "Works" (Tide Teal, medium) wordmark in Space Grotesk. Footer: master mark, dark version, on Deep Navy.
+- **Product names** in text use `pname()` in `inc/site.php`: "Tydal" ink bold, "Works" Tide Teal (Crest on navy), product name ink (white on navy), never teal. Footer product links are white.
 - **Product pages** (`/products/<slug>/`): the product's ocean lockup in the hero, app icon in the navy band, product favicon.
 - **Colors** come from `brand/colors/tydalworks-colors.css`; fonts are Space Grotesk and Inter from Google Fonts.
 - **Plain PHP**, no framework, database, config file or build step. All product content is in `inc/products.php`.

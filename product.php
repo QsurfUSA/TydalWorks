@@ -36,7 +36,7 @@ page_head("TydalWorks {$p['name']}: {$p['short']}", $p['lead'], $slug);
 
 <section class="section">
   <div class="wrap">
-    <h2>What <?= e($p['name']) ?> does</h2>
+    <h2>What <?= pname($slug) ?> does</h2>
     <div class="features">
       <?php foreach ($p['points'] as [$h, $t]): ?>
         <div class="feature"><h3><?= e($h) ?></h3><p><?= e($t) ?></p></div>
@@ -50,7 +50,7 @@ page_head("TydalWorks {$p['name']}: {$p['short']}", $p['lead'], $slug);
     <img src="<?= u("logos/$slug/TydalWorks-{$p['name']}-app-icon.svg") ?>" alt="" width="96" height="96" class="band-icon">
     <div>
       <h2>Part of the TydalWorks suite</h2>
-      <p>One TydalWorks account works across <?= e($p['name']) ?> and every other product, with your clients' brand on top.</p>
+      <p>One TydalWorks account works across <?= pname($slug) ?> and every other product, with your clients' brand on top.</p>
     </div>
     <div class="actions">
       <?php if ($live): ?>
