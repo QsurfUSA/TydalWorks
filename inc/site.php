@@ -29,6 +29,12 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
 // Link to a file or page on this site, e.g. u('logos/master/TydalWorks-Master-ocean.svg').
 function u(string $path = ''): string { return $GLOBALS['TW_BASE'] . ltrim($path, '/'); }
 
+// Stylesheets with ?v=<file time>, so browsers and Cloudflare fetch a changed file right after a deploy.
+function asset(string $path): string {
+    $f = dirname(__DIR__) . '/' . ltrim($path, '/');
+    return u($path) . (is_file($f) ? '?v=' . filemtime($f) : '');
+}
+
 function home_url(string $hash = ''): string { return ($GLOBALS['TW_PRETTY'] ? u('') : u('index.html')) . $hash; }
 function page_url(string $slug, string $hash = ''): string {
     return ($GLOBALS['TW_PRETTY'] ? u("$slug/") : u("$slug/index.html")) . $hash;
@@ -81,8 +87,8 @@ function page_head(string $title, string $description, string $icon = 'master', 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?= u('brand/colors/tydalworks-colors.css') ?>">
-<link rel="stylesheet" href="<?= u('assets/site.css') ?>">
+<link rel="stylesheet" href="<?= asset('brand/colors/tydalworks-colors.css') ?>">
+<link rel="stylesheet" href="<?= asset('assets/site.css') ?>">
 <script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@type' => 'Organization', 'name' => $c['name'], 'url' => 'https://tydalworks.com/', 'logo' => 'https://tydalworks.com/logos/master/PNG/TydalWorks-Master-app-icon-512.png', 'email' => $c['sales']] + ($c['phone'] !== '' ? ['telephone' => $c['phone']] : []), JSON_UNESCAPED_SLASHES) ?></script>
 </head>
 <body>
