@@ -1,37 +1,38 @@
-# TydalWorks brand: logos for every product
+# tydalworks.com
 
-The master copy of the TydalWorks brand kit (v3, Dec 13, 2026). Every product has its own folder under `logos/`. Product repos copy their own folder from here; this repo stays the source.
+The TydalWorks company website, and the master copy of the TydalWorks brand kit. The repo's root is the web root: what's here is served at `https://tydalworks.com/`.
 
-| Product | Folder | What it is |
+## What's where
+| Path | What it is | Served at |
 |---|---|---|
-| TydalWorks (company) | `logos/master/` | Master mark: five bars, no symbol. Footers and "Powered by TydalWorks" |
-| Hub | `logos/hub/` | |
-| Desk | `logos/desk/` | Help desk |
-| Nodes | `logos/nodes/` | RMM |
-| Token | `logos/token/` | Authenticator app (formerly "Authenticator"); also has `animation/` |
-| ID | `logos/id/` | |
-| Vault | `logos/vault/` | |
-| Shield | `logos/shield/` | |
-| Atlas | `logos/atlas/` | |
-| Flow | `logos/flow/` | |
-| Pulse | `logos/pulse/` | |
+| `index.php` | Home page | `/` |
+| `products/index.php` | All products | `/products/` |
+| `products/product.php` | One product's page (data in `inc/site.php`) | `/products/<product>/` |
+| `404.php` | Not-found page | |
+| `inc/site.php` | Shared code: the product list, header, footer, company details | not served |
+| `assets/site.css` | Site styles (uses the brand colour variables) | `/assets/` |
+| `assets/fonts/` | Space Grotesk and Inter (OFL licences beside them) | `/assets/fonts/` |
+| `logos/` | Every product's logos; index in [`logos/README.md`](logos/README.md) | `/logos/<product>/...` |
+| `brand/` | Colours (`brand/colors/`), brand guide, product family sheet | `/brand/...` |
+| `.htaccess` | HTTPS, clean product URLs, security headers; keeps `.git`, `inc/`, `tools/` and `*.md` off the web | |
+| `tools/dev-router.php` | Local preview server | not served |
 
-## Inside each product folder
-- `TydalWorks-<Product>-ocean.svg`: for light backgrounds
-- `TydalWorks-<Product>-dark.svg`: for navy or dark backgrounds
-- `TydalWorks-<Product>-app-icon.svg`: navy rounded tile (home screen, app stores)
-- `TydalWorks-<Product>-favicon.ico`
-- `PNG/`: ocean, dark and app-icon at 64, 128, 256, 512, 1024 px
-- `lockups/`: the mark with "TydalWorks <Product>" beside it (Option B: "Tydal" in ink, "Works" in teal, product name in ink), `-ocean.svg` for light backgrounds, `-dark.svg` for dark, plus `lockups/PNG/` at 128 and 512 px tall. Not in `master/`.
+## How the pages are built
+- **Header:** the master mark from `logos/master/` with the TydalWorks wordmark.
+- **Product pages:** each product's mark, app icon and lockup from `logos/<product>/`.
+- **Colours:** `brand/colors/tydalworks-colors.css` is loaded on every page; `assets/site.css` only uses its variables.
+- **Company details** (name, address, phone, contact emails): read from `https://desk.tydalworks.com/company.json`, which is edited in the TydalWorks admin console. They are never typed into this repo.
+- **Footer:** the master logo on Deep Navy, the company details, links to every product.
 
-## Token animation (`logos/token/animation/`)
-- `TydalWorks-Token-lock-{ocean,dark}.svg`: plays once on the launch splash, before the Token screen opens
-- `TydalWorks-Token-unlock-{ocean,dark}.svg`: plays once after the passkey is accepted
-- `-loop.svg`: looping previews; `-dark-sky.svg`: dark version with a sky-blue key
-- `Video/` (MP4, GIF) and `Sequence/` (full phone flows); details in `animation/README.md`
+## Preview locally
+```sh
+php -S 127.0.0.1:8080 tools/dev-router.php
+```
+Then open http://127.0.0.1:8080. Without network access, point the company details at a local file: `TW_COMPANY_SOURCE=file:/path/to/company.json php -S …` (keep that file outside the repo).
 
 ## Rules
-- Use the files as they are: don't redraw, recolor or stretch a mark. Ocean on light, dark on navy.
-- Product name next to the mark: "TydalWorks <Product>", with "Works" in Tide Teal #0F766E on light and Crest #2DD4BF on dark.
-- Colors: `brand/colors/tydalworks-colors.css` and `.json`. Full guide: `brand/TydalWorks-Brand-Guide.pdf`. Product family sheet: `brand/overview/`.
-- Don't hotlink from GitHub: copy the folder into the product's own repo.
+- This repo is public. Never commit configuration, keys, passwords or copies of the company details.
+- Use the logo files as they are; change them in `logos/` (the source for every product repo).
+- Work on a branch and open a pull request; the owner reviews a preview before anything goes live.
+
+Notes for Claude sessions: `CLAUDE.md` and `HANDOFF.md`.

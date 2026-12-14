@@ -1,0 +1,103 @@
+/* tydalworks.com. Colors are the brand kit's variables (/brand/colors/tydalworks-colors.css, loaded first). */
+@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+
+:root{--foot-text:color-mix(in srgb,var(--tw-white) 78%,var(--tw-mist))}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--tw-font-body);font-size:17px;line-height:1.6;color:var(--tw-deep-navy);background:var(--tw-white)}
+h1,h2,h3{font-family:var(--tw-font-display);font-weight:700;line-height:1.15;letter-spacing:-.02em;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,54px)}
+h2{font-size:clamp(26px,3.2vw,34px)}
+h3{font-size:20px}
+p{margin:0 0 1em}
+a{color:var(--tw-tide-teal)}
+img{max-width:100%}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.lead{font-size:19px;color:var(--tw-slate);max-width:640px}
+.small{font-size:14px;color:var(--tw-slate)}
+.eyebrow{font-family:var(--tw-font-display);font-weight:500;color:var(--tw-tide-teal);letter-spacing:.04em;text-transform:uppercase;font-size:14px;margin-bottom:12px}
+
+/* Header */
+.site-head{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--tw-white) 94%,transparent);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--tw-mist)}
+.head-row{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.wordmark{font-family:var(--tw-font-display);font-size:24px;letter-spacing:-.03em;color:var(--tw-deep-navy)}
+.wordmark b{font-weight:700}
+.wordmark span{font-weight:500;color:var(--tw-tide-teal)}
+.brand.on-dark .wordmark{color:var(--tw-white)}
+.brand.on-dark .wordmark span{color:var(--tw-crest)}
+.head-nav{display:flex;gap:26px}
+.head-nav a{color:var(--tw-deep-navy);text-decoration:none;font-weight:600;font-size:16px}
+.head-nav a:hover,.head-nav a[aria-current]{color:var(--tw-tide-teal)}
+
+/* Buttons */
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;border:1.5px solid var(--tw-mist);color:var(--tw-deep-navy);text-decoration:none;font-weight:600;background:var(--tw-white)}
+.btn:hover{border-color:var(--tw-tide-teal)}
+.btn.primary{background:var(--tw-tide-teal);border-color:var(--tw-tide-teal);color:var(--tw-white)}
+.btn.primary:hover{background:var(--tw-deep-navy);border-color:var(--tw-deep-navy)}
+.btn.on-dark{background:transparent;color:var(--tw-white);border-color:color-mix(in srgb,var(--tw-white) 35%,transparent)}
+.btn.on-dark:hover{border-color:var(--tw-crest)}
+
+/* Sections */
+.hero{background:var(--tw-foam);padding:84px 0 72px}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
+.hero-mark{width:clamp(160px,22vw,260px);height:auto}
+.band{padding:72px 0}
+.band.alt{background:var(--tw-foam)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.three p{color:var(--tw-slate);margin:0}
+.contact{text-align:center}
+.contact .lead{margin:0 auto}
+.contact .cta-row{justify-content:center}
+
+/* Product cards */
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:28px}
+.product-card{display:flex;flex-direction:column;gap:6px;padding:22px;border:1px solid var(--tw-mist);border-radius:14px;text-decoration:none;color:var(--tw-deep-navy);background:var(--tw-white);transition:border-color .15s,transform .15s}
+.product-card:hover{border-color:var(--tw-lagoon);transform:translateY(-2px)}
+.product-card img{margin-bottom:6px}
+.pc-name{font-family:var(--tw-font-display);font-weight:700;font-size:19px}
+.pc-covers{color:var(--tw-slate);font-size:15px;line-height:1.4}
+.product-grid.compact{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.product-grid.compact .product-card{padding:16px}
+
+/* Products page */
+.product-list{display:flex;flex-direction:column;gap:14px;margin-top:32px}
+.product-row{display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:center;padding:22px 26px;border:1px solid var(--tw-mist);border-radius:14px;text-decoration:none;color:var(--tw-slate)}
+.product-row:hover{border-color:var(--tw-lagoon)}
+.product-row img{height:48px;width:auto}
+.product-row b{color:var(--tw-deep-navy)}
+
+/* Product page */
+.product-hero{background:var(--tw-deep-navy);color:var(--tw-white);padding:80px 0 72px}
+.product-hero .lockup{height:72px;width:auto;max-width:100%}
+.product-hero .covers{font-family:var(--tw-font-display);font-weight:500;color:var(--tw-crest);font-size:20px;margin:22px 0 8px}
+.product-hero .lead{color:var(--foot-text)}
+.marks{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end}
+.marks figure{margin:0;padding:22px;border:1px solid var(--tw-mist);border-radius:14px;text-align:center}
+.marks figure.dark{background:var(--tw-deep-navy);border-color:var(--tw-deep-navy);color:var(--foot-text)}
+.marks figcaption{font-size:13px;color:var(--tw-slate);margin-top:8px}
+.marks figure.dark figcaption{color:var(--foot-text)}
+.marks .small{flex-basis:100%;margin:0}
+
+/* Footer: the master logo on Deep Navy */
+.site-foot{background:var(--tw-deep-navy);color:var(--foot-text);padding:56px 0 28px;font-size:15px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1.4fr;gap:36px}
+.site-foot address{font-style:normal;margin-top:18px;line-height:1.7}
+.site-foot a{color:var(--foot-text);text-decoration:none}
+.site-foot a:hover{color:var(--tw-crest)}
+.foot-col{display:flex;flex-direction:column;gap:6px}
+.foot-col h2{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--tw-white);margin:0 0 6px}
+.foot-legal{margin-top:40px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--tw-white) 12%,transparent);font-size:13px}
+
+@media (max-width:800px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-mark{display:none}
+  .three,.foot-grid{grid-template-columns:1fr}
+  .product-row{grid-template-columns:1fr;gap:12px}
+  .head-nav{gap:18px}
+  .wordmark{font-size:21px}
+}
