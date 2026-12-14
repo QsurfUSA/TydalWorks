@@ -16,7 +16,7 @@ The same repo is the **master brand kit**: `logos/<product>/` for every product 
 - **Colors** come from `brand/colors/tydalworks-colors.css`; fonts are Space Grotesk and Inter from Google Fonts.
 - **Plain PHP**, no framework, database, config file or build step. All product content is in `inc/products.php`.
 - **Tagline:** "IT software that keeps you ahead of the swell." (from the product family sheet).
-- **Product status:** Desk is `live` (trial and sign-in buttons link to desk.tydalworks.com). Every other product is `soon` ("Coming soon" plus an email to sales@). Change a product to `live` in `inc/products.php` and add its `url`/`signup`/`signin`.
+- **Product status (Aubre, 2026-12-13):** build with every product available; he decides before go-live which ones to switch to `soon` in `inc/products.php`. Available products link to their own site (`url`, default `https://<slug>.tydalworks.com/`); Desk also has trial and sign-in links to desk.tydalworks.com. `soon` shows "Coming soon" plus an email to sales@.
 - **Sign in** in the header goes to `https://desk.tydalworks.com/find`.
 - No hosting provider is named anywhere in the site or repo; no server details in this public repo.
 - Every change gets a preview for Aubre before it goes live.
@@ -37,9 +37,9 @@ The apex tydalworks.com currently still serves the **old copy of the Desk app**,
 After that, each approved change is merged to `main` and pulled on the server (or wired into the qsvr1 deploy runner like the product sites).
 
 ## 5. Next steps
-- Aubre to review the copy in `inc/products.php`, especially which products are live and the "Why TydalWorks" claims.
+- Aubre to pick which products stay available before go-live, and confirm each product's address (`url`); review the copy in `inc/products.php` and the "Why TydalWorks" claims.
 - Pricing, contact form, terms and privacy pages (Desk has its own at desk.tydalworks.com).
 - Do the switch-over in §4.
 
 ## 6. Session log
-- **2026-12-13:** Built the first version of the site on branch `site-v1b`: home page, ten product pages, 404, `.htaccess`, preview builder. Moved the logo index from `README.md` to `logos/README.md`; new top README; added this file and `CLAUDE.md`.
+- **2026-12-13:** All ten products set to available (Aubre decides before go-live). Built the first version of the site on branch `site-v1b`: home page, ten product pages, 404, `.htaccess`, preview builder. Moved the logo index from `README.md` to `logos/README.md`; new top README; added this file and `CLAUDE.md`.

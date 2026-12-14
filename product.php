@@ -6,6 +6,7 @@ $slug = $GLOBALS['TW_SLUG'] ?? strtolower((string)($_GET['p'] ?? ''));
 if (!isset($P[$slug])) { http_response_code(404); require __DIR__ . '/404.php'; exit; }
 $p = $P[$slug];
 $live = $p['status'] === 'live';
+$url  = $p['url'] ?? "https://$slug.tydalworks.com/";
 
 page_head("TydalWorks {$p['name']}: {$p['short']}", $p['lead'], $slug);
 ?>
@@ -17,8 +18,13 @@ page_head("TydalWorks {$p['name']}: {$p['short']}", $p['lead'], $slug);
     <p class="lead"><?= e($p['lead']) ?></p>
     <div class="actions">
       <?php if ($live): ?>
-        <?php if (!empty($p['signup'])): ?><a class="btn btn-primary" href="<?= e($p['signup']) ?>">Start free trial</a><?php endif; ?>
-        <?php if (!empty($p['signin'])): ?><a class="btn btn-ghost" href="<?= e($p['signin']) ?>">Sign in</a><?php endif; ?>
+        <?php if (!empty($p['signup'])): ?>
+          <a class="btn btn-primary" href="<?= e($p['signup']) ?>">Start free trial</a>
+          <?php if (!empty($p['signin'])): ?><a class="btn btn-ghost" href="<?= e($p['signin']) ?>">Sign in</a><?php endif; ?>
+        <?php else: ?>
+          <a class="btn btn-primary" href="<?= e($url) ?>">Get started with <?= e($p['name']) ?></a>
+          <a class="btn btn-ghost" href="mailto:<?= TW_SALES ?>?subject=<?= rawurlencode('TydalWorks ' . $p['name']) ?>">Talk to sales</a>
+        <?php endif; ?>
       <?php else: ?>
         <span class="pill pill-lg">Coming soon</span>
         <a class="btn btn-ghost" href="mailto:<?= TW_SALES ?>?subject=<?= rawurlencode('TydalWorks ' . $p['name']) ?>">Ask about early access</a>
@@ -47,8 +53,8 @@ page_head("TydalWorks {$p['name']}: {$p['short']}", $p['lead'], $slug);
       <p>One TydalWorks account works across <?= e($p['name']) ?> and every other product, with your clients' brand on top.</p>
     </div>
     <div class="actions">
-      <?php if ($live && !empty($p['signup'])): ?>
-        <a class="btn btn-crest" href="<?= e($p['signup']) ?>">Start free trial</a>
+      <?php if ($live): ?>
+        <a class="btn btn-crest" href="<?= e($p['signup'] ?? $url) ?>"><?= !empty($p['signup']) ? 'Start free trial' : 'Get started' ?></a>
       <?php else: ?>
         <a class="btn btn-crest" href="mailto:<?= TW_SALES ?>?subject=<?= rawurlencode('TydalWorks ' . $p['name']) ?>">Talk to sales</a>
       <?php endif; ?>

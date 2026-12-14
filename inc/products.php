@@ -1,12 +1,13 @@
 <?php
 // The TydalWorks product family: one entry per product, in the order shown on the site.
 // slug = folder under logos/ and the page address (/products/<slug>/).
-// status: 'live' shows the product's own links; 'soon' shows "Coming soon" and a sales contact.
+// status: 'live' shows "Available now" and the product's links; 'soon' shows "Coming soon" and a sales contact.
+// url: the product's own site (default https://<slug>.tydalworks.com/). signup/signin: optional extra buttons.
 return [
     'hub' => [
         'name'    => 'Hub',
         'short'   => 'Dashboard of the suite',
-        'status'  => 'soon',
+        'status'  => 'live',
         'lead'    => 'One place to see every TydalWorks product you use, every workspace you manage, and what needs attention today.',
         'points'  => [
             ['Everything at a glance', 'Open tickets, devices, alerts and renewals from across the suite on one dashboard.'],
@@ -32,7 +33,7 @@ return [
     'nodes' => [
         'name'    => 'Nodes',
         'short'   => 'Remote monitoring & management',
-        'status'  => 'soon',
+        'status'  => 'live',
         'lead'    => 'Keep every endpoint healthy: monitor, patch and reach your devices from anywhere.',
         'points'  => [
             ['Monitoring', 'Health, disk, services and uptime for every endpoint, with alerts that open tickets in Desk.'],
@@ -43,7 +44,7 @@ return [
     'pulse' => [
         'name'    => 'Pulse',
         'short'   => 'Network monitoring',
-        'status'  => 'soon',
+        'status'  => 'live',
         'lead'    => 'Know the moment a link, switch or site goes quiet, before your users call.',
         'points'  => [
             ['Live network view', 'Uptime, latency and bandwidth for the devices and links that matter.'],
@@ -54,7 +55,7 @@ return [
     'id' => [
         'name'    => 'ID',
         'short'   => 'Single sign-on',
-        'status'  => 'soon',
+        'status'  => 'live',
         'lead'    => 'One TydalWorks account for every product, with passkeys and two-step sign-in built in.',
         'points'  => [
             ['Single sign-on', 'Sign in once and move between TydalWorks products and connected apps.'],
@@ -65,7 +66,7 @@ return [
     'flow' => [
         'name'    => 'Flow',
         'short'   => 'Change management',
-        'status'  => 'soon',
+        'status'  => 'live',
         'lead'    => 'Plan, approve and roll out changes with a clear trail, so nothing ships by surprise.',
         'points'  => [
             ['Change requests', 'Capture risk, impact and rollback plans in a form your team fills out the same way every time.'],
@@ -76,7 +77,7 @@ return [
     'atlas' => [
         'name'    => 'Atlas',
         'short'   => 'Map of every asset & dependency',
-        'status'  => 'soon',
+        'status'  => 'live',
         'lead'    => 'See what you own, where it lives and what depends on it, before you touch it.',
         'points'  => [
             ['Asset inventory', 'Hardware, software, licenses and cloud services in one searchable place.'],
@@ -87,7 +88,7 @@ return [
     'shield' => [
         'name'    => 'Shield',
         'short'   => 'Protection & compliance',
-        'status'  => 'soon',
+        'status'  => 'live',
         'lead'    => 'Track your security posture and the evidence auditors ask for, client by client.',
         'points'  => [
             ['Security baseline', 'Check devices and accounts against the policies you set.'],
@@ -98,7 +99,7 @@ return [
     'vault' => [
         'name'    => 'Vault',
         'short'   => 'Password manager',
-        'status'  => 'soon',
+        'status'  => 'live',
         'lead'    => 'Store and share passwords and secrets safely, for your team and for every client.',
         'points'  => [
             ['Encrypted vaults', 'Personal, team and client vaults, encrypted before anything leaves the device.'],
@@ -110,7 +111,7 @@ return [
         'name'    => 'Token',
         'short'   => 'Authenticator: codes & sign-in approvals',
         'store'   => 'TydalWorks Token: Authenticator',
-        'status'  => 'soon',
+        'status'  => 'live',
         'lead'    => 'Two-step codes and one-tap sign-in approvals for your TydalWorks account and any app that supports authenticator codes.',
         'points'  => [
             ['Sign-in approvals', 'Approve a TydalWorks sign-in with one tap, protected by your device\'s passkey.'],
