@@ -1,37 +1,36 @@
-# TydalWorks brand: logos for every product
+# tydalworks.com
 
-The master copy of the TydalWorks brand kit (v3, Dec 13, 2026). Every product has its own folder under `logos/`. Product repos copy their own folder from here; this repo stays the source.
+The TydalWorks company website, and the home of the TydalWorks brand kit. The repository root is the site's web root: what's here is what https://tydalworks.com serves.
 
-| Product | Folder | What it is |
-|---|---|---|
-| TydalWorks (company) | `logos/master/` | Master mark: five bars, no symbol. Footers and "Powered by TydalWorks" |
-| Hub | `logos/hub/` | |
-| Desk | `logos/desk/` | Help desk |
-| Nodes | `logos/nodes/` | RMM |
-| Token | `logos/token/` | Authenticator app (formerly "Authenticator"); also has `animation/` |
-| ID | `logos/id/` | |
-| Vault | `logos/vault/` | |
-| Shield | `logos/shield/` | |
-| Atlas | `logos/atlas/` | |
-| Flow | `logos/flow/` | |
-| Pulse | `logos/pulse/` | |
+This repository is **public**. Never commit config files, keys, tokens or passwords.
 
-## Inside each product folder
-- `TydalWorks-<Product>-ocean.svg`: for light backgrounds
-- `TydalWorks-<Product>-dark.svg`: for navy or dark backgrounds
-- `TydalWorks-<Product>-app-icon.svg`: navy rounded tile (home screen, app stores)
-- `TydalWorks-<Product>-favicon.ico`
-- `PNG/`: ocean, dark and app-icon at 64, 128, 256, 512, 1024 px
-- `lockups/`: the mark with "TydalWorks <Product>" beside it (Option B: "Tydal" in ink, "Works" in teal, product name in ink), `-ocean.svg` for light backgrounds, `-dark.svg` for dark, plus `lockups/PNG/` at 128 and 512 px tall. Not in `master/`.
+## What's here
 
-## Token animation (`logos/token/animation/`)
-- `TydalWorks-Token-lock-{ocean,dark}.svg`: plays once on the launch splash, before the Token screen opens
-- `TydalWorks-Token-unlock-{ocean,dark}.svg`: plays once after the passkey is accepted
-- `-loop.svg`: looping previews; `-dark-sky.svg`: dark version with a sky-blue key
-- `Video/` (MP4, GIF) and `Sequence/` (full phone flows); details in `animation/README.md`
+| Path | What |
+|---|---|
+| `index.html` | Home page: the product family and what TydalWorks is for |
+| `products/<product>/` | One page per product (Desk, Nodes, ID, Vault, Token, Hub, Pulse, Shield, Atlas, Flow) |
+| `contact/` | Contact page |
+| `404.html` | Page not found |
+| `assets/site.css` | Site styles (colors and fonts come from `brand/colors/tydalworks-colors.css`) |
+| `assets/company.js` | Fills in the company name, address, phone and emails from https://desk.tydalworks.com/company.json |
+| `logos/` | Every product's logos; index in [`logos/README.md`](logos/README.md). Served at `tydalworks.com/logos/...`, so keep it where it is |
+| `brand/` | Colors (CSS, JSON, swatches), brand guide and product family sheet |
+| `tools/build.py` | Builds the pages above from one product list |
+| `.htaccess` | Hides repository files from the web, 404 page, `www` to the bare domain |
+| `CLAUDE.md`, `HANDOFF.md` | Notes for whoever works on the site next |
 
-## Rules
-- Use the files as they are: don't redraw, recolor or stretch a mark. Ocean on light, dark on navy.
-- Product name next to the mark: "TydalWorks <Product>", with "Works" in Tide Teal #0F766E on light and Crest #2DD4BF on dark.
-- Colors: `brand/colors/tydalworks-colors.css` and `.json`. Full guide: `brand/TydalWorks-Brand-Guide.pdf`. Product family sheet: `brand/overview/`.
-- Don't hotlink from GitHub: copy the folder into the product's own repo.
+## Making changes
+
+1. Edit the content in `tools/build.py` (products, headlines, features, status) or the styles in `assets/site.css`.
+2. Build: `python3 tools/build.py` (Python 3, nothing to install).
+3. Preview: `python3 -m http.server 8000`, then open http://localhost:8000.
+4. Commit the source and the generated HTML together, on a branch, and open a pull request.
+
+## Brand rules the site follows
+
+- Header: the master mark (`logos/master/`) with the TydalWorks wordmark. Footer: the master mark, dark version.
+- Product pages: that product's lockup (`logos/<product>/lockups/`) and mark.
+- Ocean marks on light backgrounds, dark marks on navy. Files are used as they are: no redrawing, recoloring or stretching.
+- Headings in Space Grotesk, body text in Inter; "Works" in Tide Teal on light and Crest on dark.
+- Company details are never typed into the site: they come from TydalWorks Desk (Platform settings > Company details) through `company.json`.
