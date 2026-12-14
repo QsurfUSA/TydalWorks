@@ -1,37 +1,33 @@
-# TydalWorks brand: logos for every product
+# tydalworks.com
 
-The master copy of the TydalWorks brand kit (v3, Dec 13, 2026). Every product has its own folder under `logos/`. Product repos copy their own folder from here; this repo stays the source.
+The TydalWorks company website, plus the master TydalWorks brand kit it is built from.
 
-| Product | Folder | What it is |
-|---|---|---|
-| TydalWorks (company) | `logos/master/` | Master mark: five bars, no symbol. Footers and "Powered by TydalWorks" |
-| Hub | `logos/hub/` | |
-| Desk | `logos/desk/` | Help desk |
-| Nodes | `logos/nodes/` | RMM |
-| Token | `logos/token/` | Authenticator app (formerly "Authenticator"); also has `animation/` |
-| ID | `logos/id/` | |
-| Vault | `logos/vault/` | |
-| Shield | `logos/shield/` | |
-| Atlas | `logos/atlas/` | |
-| Flow | `logos/flow/` | |
-| Pulse | `logos/pulse/` | |
+## What's here
+| Path | What |
+|---|---|
+| `index.php` | Home page: hero, product family, why TydalWorks, Desk call to action |
+| `product.php` | One page per product, served at `/products/<slug>/` (rewrite in `.htaccess`) |
+| `404.php` | Not-found page |
+| `inc/products.php` | **The product list**: names, one-line descriptions, page copy, and status (`live` or `soon`). Edit this to change a product page. |
+| `inc/site.php` | Shared header, footer, helpers and logo paths |
+| `assets/site.css` | Site styles (uses the brand color variables) |
+| `logos/` | Brand kit: logos for every product. Served as-is at `https://tydalworks.com/logos/...`; index in `logos/README.md` |
+| `brand/` | Brand colors (`brand/colors/tydalworks-colors.css` is loaded by every page), brand guide and product family sheet |
+| `tools/build_preview.php` | Renders the site to static HTML for previews |
 
-## Inside each product folder
-- `TydalWorks-<Product>-ocean.svg`: for light backgrounds
-- `TydalWorks-<Product>-dark.svg`: for navy or dark backgrounds
-- `TydalWorks-<Product>-app-icon.svg`: navy rounded tile (home screen, app stores)
-- `TydalWorks-<Product>-favicon.ico`
-- `PNG/`: ocean, dark and app-icon at 64, 128, 256, 512, 1024 px
-- `lockups/`: the mark with "TydalWorks <Product>" beside it (Option B: "Tydal" in ink, "Works" in teal, product name in ink), `-ocean.svg` for light backgrounds, `-dark.svg` for dark, plus `lockups/PNG/` at 128 and 512 px tall. Not in `master/`.
+Plain PHP 8 with no framework, database or build step. The web directory is the repo root (so `/logos/` and `/brand/` are public); `.htaccess` hides `inc/`, `tools/`, `.git` and Markdown files.
 
-## Token animation (`logos/token/animation/`)
-- `TydalWorks-Token-lock-{ocean,dark}.svg`: plays once on the launch splash, before the Token screen opens
-- `TydalWorks-Token-unlock-{ocean,dark}.svg`: plays once after the passkey is accepted
-- `-loop.svg`: looping previews; `-dark-sky.svg`: dark version with a sky-blue key
-- `Video/` (MP4, GIF) and `Sequence/` (full phone flows); details in `animation/README.md`
+## Logo rules on the site
+- Header: master mark (`logos/master/`) with the "Tydal**Works**" wordmark.
+- Product pages: that product's lockup (`logos/<slug>/lockups/`), mark, app icon and favicon.
+- Footer: master mark, dark version on navy.
 
-## Rules
-- Use the files as they are: don't redraw, recolor or stretch a mark. Ocean on light, dark on navy.
-- Product name next to the mark: "TydalWorks <Product>", with "Works" in Tide Teal #0F766E on light and Crest #2DD4BF on dark.
-- Colors: `brand/colors/tydalworks-colors.css` and `.json`. Full guide: `brand/TydalWorks-Brand-Guide.pdf`. Product family sheet: `brand/overview/`.
-- Don't hotlink from GitHub: copy the folder into the product's own repo.
+## Run it locally
+```sh
+php -S 127.0.0.1:8090            # then open http://127.0.0.1:8090/
+php tools/build_preview.php /tmp/tw-preview   # static copy with relative links
+```
+The PHP dev server ignores `.htaccess`, so open product pages as `/product.php?p=desk` locally.
+
+## Public repo
+Never commit config files, keys, passwords or server details. See `CLAUDE.md`.

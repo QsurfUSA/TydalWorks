@@ -1,0 +1,117 @@
+/* tydalworks.com. Colors come from /brand/colors/tydalworks-colors.css (loaded first). */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--tw-font-body);color:var(--tw-deep-navy);background:var(--tw-white);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--tw-tide-teal)}
+h1,h2,h3,h4{font-family:var(--tw-font-display);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+h2{font-size:clamp(1.6rem,2.8vw,2.2rem)}
+h3{font-size:1.15rem}
+p{margin:0 0 1em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.muted{color:var(--tw-slate)}
+.small{font-size:.875rem}
+
+/* Wordmark: "Tydal" Bold in navy, "Works" Medium in Tide Teal (Crest on dark) */
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.wm{font-family:var(--tw-font-display);font-size:1.45rem;letter-spacing:-.03em;line-height:1}
+.wm b{font-weight:700;color:var(--tw-deep-navy)}
+.wm i{font-style:normal;font-weight:500;color:var(--tw-tide-teal)}
+.brand-dark .wm b{color:var(--tw-white)}
+.brand-dark .wm i{color:var(--tw-crest)}
+
+/* Header */
+.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--tw-mist)}
+.nav-in{display:flex;align-items:center;gap:28px;height:70px}
+.links{display:flex;gap:24px;margin-left:auto}
+.links a{color:var(--tw-deep-navy);text-decoration:none;font-weight:500;font-size:.95rem}
+.links a:hover{color:var(--tw-tide-teal)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border-radius:10px;font-weight:600;font-size:.95rem;text-decoration:none;border:1.5px solid transparent;transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--tw-tide-teal);color:var(--tw-white)}
+.btn-primary:hover{background:#0c625b}
+.btn-ghost{border-color:var(--tw-mist);color:var(--tw-deep-navy);background:var(--tw-white)}
+.btn-ghost:hover{border-color:var(--tw-tide-teal)}
+.btn-crest{background:var(--tw-crest);color:var(--tw-deep-navy)}
+.btn-ghost-dark{border-color:rgba(255,255,255,.35);color:var(--tw-white)}
+.nav-cta{padding:10px 18px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* Home hero */
+.hero{background:linear-gradient(180deg,var(--tw-foam),var(--tw-white));padding:80px 0 72px}
+.hero-in{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+.eyebrow{font-family:var(--tw-font-display);font-weight:500;color:var(--tw-tide-teal);text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;margin-bottom:14px}
+.lead{font-size:1.2rem;color:var(--tw-slate);max-width:36em;margin-bottom:28px}
+.hero-art{background:var(--tw-deep-navy);border-radius:28px;padding:44px 40px 32px;display:flex;flex-direction:column;align-items:center;gap:28px;box-shadow:0 30px 60px -30px rgba(11,37,64,.55)}
+.hero-art>img{width:min(220px,60%);height:auto}
+.hero-icons{display:flex;gap:14px}
+.hero-icons img{width:56px;height:56px;border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+
+/* Sections */
+.section{padding:80px 0}
+.section-foam{background:var(--tw-foam)}
+.sub{color:var(--tw-slate);font-size:1.1rem;margin-bottom:36px}
+
+/* Product cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;gap:6px;padding:22px;border:1px solid var(--tw-mist);border-radius:16px;background:var(--tw-white);text-decoration:none;color:inherit;transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}
+.card:hover{border-color:var(--tw-lagoon);box-shadow:0 14px 30px -18px rgba(11,37,64,.35);transform:translateY(-2px)}
+.card img{width:52px;height:52px;margin-bottom:10px}
+.card-name{font-family:var(--tw-font-display);font-weight:700;font-size:1.08rem}
+.card-short{color:var(--tw-slate);font-size:.9rem;flex:1}
+.pill{align-self:flex-start;margin-top:10px;font-size:.75rem;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--tw-foam);color:var(--tw-slate);border:1px solid var(--tw-mist)}
+.pill-live{background:#E6F6F4;color:var(--tw-tide-teal);border-color:#BFE8E2}
+.pill-lg{font-size:.85rem;padding:8px 14px;margin:0}
+
+/* Why */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:28px}
+.why div{border-top:3px solid var(--tw-lagoon);padding-top:18px}
+.why p{color:var(--tw-slate)}
+
+/* Navy band */
+.band{background:var(--tw-deep-navy);color:var(--tw-white)}
+.band h2{color:var(--tw-white)}
+.band p{color:#C9D6E3;margin:0}
+.band-in{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center}
+.band-lockup{height:56px;width:auto}
+.band-icon{width:88px;height:88px;border-radius:22px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+
+/* Product page */
+.phero{background:linear-gradient(180deg,var(--tw-foam),var(--tw-white));padding:56px 0 64px}
+.crumb{display:inline-block;font-size:.9rem;font-weight:500;text-decoration:none;margin-bottom:28px}
+.crumb::before{content:"\2190  "}
+.phero-lockup{height:clamp(56px,9vw,88px);width:auto;margin-bottom:22px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:20px}
+.feature{padding:24px;border-radius:16px;background:var(--tw-foam);border:1px solid var(--tw-mist)}
+.feature p{color:var(--tw-slate);margin:0}
+
+/* Footer */
+.foot{background:var(--tw-deep-navy);color:#C9D6E3;padding:64px 0 28px;border-top:1px solid var(--tw-harbor)}
+.band+.foot{border-top-color:var(--tw-harbor)}
+.foot-in{display:grid;grid-template-columns:1.3fr 1fr 1.3fr;gap:40px}
+.foot-brand p{margin:14px 0 0}
+.foot .muted{color:#8FA3B8}
+.foot h4{color:var(--tw-white);font-size:.95rem;margin-bottom:14px}
+.foot-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.foot-list-1{grid-template-columns:1fr}
+.foot a{color:var(--tw-crest);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.foot-base{margin-top:48px;padding-top:20px;border-top:1px solid var(--tw-harbor);font-size:.85rem;color:#8FA3B8}
+
+@media (max-width:900px){
+  .hero-in,.band-in{grid-template-columns:1fr}
+  .why{grid-template-columns:1fr}
+  .foot-in{grid-template-columns:1fr}
+  .links a:not(:last-child){display:none}
+}
+@media (max-width:560px){
+  .nav-cta{display:none}
+  .hero{padding:48px 0}
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .card{padding:16px}
+  .card img{width:44px;height:44px}
+  .section{padding:56px 0}
+}

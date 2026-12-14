@@ -1,0 +1,33 @@
+<?php
+// Renders the site to static HTML for a preview (not used in production).
+//   php tools/build_preview.php /tmp/tw-preview
+// Pages use relative links, so the folder opens anywhere, including as a hosted preview.
+$root = dirname(__DIR__);
+$out  = rtrim($argv[1] ?? '/tmp/tw-preview', '/');
+
+function render(string $file, string $base, ?string $slug = null): string {
+    $GLOBALS['TW_BASE'] = $base;
+    $GLOBALS['TW_PRETTY'] = false;
+    $GLOBALS['TW_SLUG'] = $slug;
+    ob_start();
+    include $file;
+    return ob_get_clean();
+}
+
+function put(string $path, string $html): void {
+    @mkdir(dirname($path), 0777, true);
+    file_put_contents($path, $html);
+}
+
+require_once "$root/inc/site.php";
+put("$out/index.html", render("$root/index.php", ''));
+foreach (array_keys($GLOBALS['TW_PRODUCTS']) as $slug) {
+    put("$out/products/$slug/index.html", render("$root/product.php", '../../', $slug));
+}
+
+// Copy what the pages load: stylesheet, brand colors, SVG marks, lockups and favicons.
+$copy = ['assets/site.css', 'brand/colors/tydalworks-colors.css'];
+foreach (glob("$root/logos/*/{*.svg,*.ico,lockups/*.svg}", GLOB_BRACE) as $f) $copy[] = substr($f, strlen($root) + 1);
+$copy[] = 'logos/master/PNG/TydalWorks-Master-app-icon-256.png';
+foreach ($copy as $rel) { @mkdir(dirname("$out/$rel"), 0777, true); copy("$root/$rel", "$out/$rel"); }
+echo "Preview written to $out (" . count($copy) . " assets)\n";

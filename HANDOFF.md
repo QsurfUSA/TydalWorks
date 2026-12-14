@@ -1,0 +1,45 @@
+# tydalworks.com: Session Handoff
+
+> Start here in any new session (see `CLAUDE.md`). This file lives in the repo so work can continue from any computer.
+>
+> **Last updated:** 2026-12-13 (first version of the site, on branch `site-v1`, awaiting Aubre's approval)
+
+## 1. What this is
+The public company site for **TydalWorks**, Aubre's SaaS company (IT service management for MSPs and IT teams). It introduces the product family and sends people to the products themselves (Desk today at desk.tydalworks.com).
+
+The same repo is the **master brand kit**: `logos/<product>/` for every product (index in `logos/README.md`) and `brand/` for colors, the brand guide and the product family sheet. Product repos copy their logo folder from here.
+
+## 2. Decisions made
+- **Logos stay at `logos/`** so they are served at `tydalworks.com/logos/...`. The web directory is therefore the repo root, and `.htaccess` blocks `inc/`, `tools/`, `.git` and `*.md`.
+- **Header:** master mark (`logos/master/`) with the "Tydal" (Deep Navy, bold) "Works" (Tide Teal, medium) wordmark in Space Grotesk. Footer: master mark, dark version, on Deep Navy.
+- **Product pages** (`/products/<slug>/`): the product's ocean lockup in the hero, app icon in the navy band, product favicon.
+- **Colors** come from `brand/colors/tydalworks-colors.css`; fonts are Space Grotesk and Inter from Google Fonts.
+- **Plain PHP**, no framework, database, config file or build step. All product content is in `inc/products.php`.
+- **Tagline:** "IT software that keeps you ahead of the swell." (from the product family sheet).
+- **Product status:** Desk is `live` (trial and sign-in buttons link to desk.tydalworks.com). Every other product is `soon` ("Coming soon" plus an email to sales@). Change a product to `live` in `inc/products.php` and add its `url`/`signup`/`signin`.
+- **Sign in** in the header goes to `https://desk.tydalworks.com/find`.
+- No hosting provider is named anywhere in the site or repo; no server details in this public repo.
+- Every change gets a preview for Aubre before it goes live.
+
+## 3. Files
+See `README.md` for the file map and how to run locally.
+
+## 4. Going live (needs Aubre)
+Production updates are done on the server with `git checkout -- . && git pull` in the site's folder, never by uploading files.
+
+The apex tydalworks.com currently still serves the **old copy of the Desk app**, kept as a rollback. That folder is a clone of the Desk repo under its old name `QsurfUSA/tydalworks`, a name this repo now uses, so a `git pull` there must not be run: it would try to merge this repo into the old app. First switch-over:
+1. Keep the old copy: rename its folder (for example to `tydalworks.com-old-desk`) rather than deleting it.
+2. Clone this repo (`main`) into the site folder.
+3. In the hosting panel, set the site's web directory to the repo root (the folder itself, not `/public`).
+4. Check: `/`, `/products/desk/`, `/logos/master/TydalWorks-Master-ocean.svg` return 200; `/README.md`, `/inc/site.php`, `/.git/HEAD`, `/products/nope/` return 404.
+5. Purge the Cloudflare cache for tydalworks.com.
+
+After that, each approved change is merged to `main` and pulled on the server (or wired into the qsvr1 deploy runner like the product sites).
+
+## 5. Next steps
+- Aubre to review the copy in `inc/products.php`, especially which products are live and the "Why TydalWorks" claims.
+- Pricing, contact form, terms and privacy pages (Desk has its own at desk.tydalworks.com).
+- Do the switch-over in §4.
+
+## 6. Session log
+- **2026-12-13:** Built the first version of the site on branch `site-v1`: home page, ten product pages, 404, `.htaccess`, preview builder. Moved the logo index from `README.md` to `logos/README.md`; new top README; added this file and `CLAUDE.md`.
