@@ -1,0 +1,15 @@
+# Public repo: never commit config, secrets or keys
+config/
+*.env
+.env*
+*.key
+*.pem
+*.p12
+*secret*
+*password*
+*.log
+.DS_Store
+Thumbs.db
+
+# Cached company details from the platform admin
+/cache/
