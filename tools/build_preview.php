@@ -4,6 +4,9 @@
 // Pages use relative links, so the folder opens anywhere, including as a hosted preview.
 $root = dirname(__DIR__);
 $out  = rtrim($argv[1] ?? '/tmp/tw-preview', '/');
+// Company details: pass a saved copy of desk.tydalworks.com/company.json as the 2nd argument,
+// otherwise the preview fetches it (or shows only the default emails if it can't).
+if (!empty($argv[2])) $GLOBALS['TW_COMPANY_JSON'] = $argv[2];
 
 function render(string $file, string $base, ?string $slug = null): string {
     $GLOBALS['TW_BASE'] = $base;

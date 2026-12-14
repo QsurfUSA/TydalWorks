@@ -8,7 +8,7 @@ RewriteEngine On
 
 # Never serve repo internals, docs or includes
 RewriteRule (^|/)\.git(/|$) - [R=404,L]
-RewriteRule ^(inc|tools)(/|$) - [R=404,L]
+RewriteRule ^(inc|tools|cache)(/|$) - [R=404,L]
 RewriteRule \.(md|sh|py|json\.example)$ - [R=404,L]
 RewriteRule (^|/)\.(env|gitignore)$ - [R=404,L]
 

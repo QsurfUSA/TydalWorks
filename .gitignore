@@ -10,3 +10,6 @@ config/
 *.log
 .DS_Store
 Thumbs.db
+
+# Cached company details from the platform admin
+/cache/

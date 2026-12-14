@@ -5,6 +5,7 @@
 $GLOBALS['TW_BASE']    = $GLOBALS['TW_BASE'] ?? '/';     // prefix for every site link (the preview build sets a relative one)
 $GLOBALS['TW_PRETTY']  = $GLOBALS['TW_PRETTY'] ?? true;  // /products/desk/ (live) or products/desk/index.html (preview)
 $GLOBALS['TW_PRODUCTS'] = require __DIR__ . '/products.php';
+require_once __DIR__ . '/company.php';
 
 function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 
@@ -32,8 +33,6 @@ function favicon(string $slug): string {
 }
 
 const TW_SIGNIN = 'https://desk.tydalworks.com/find';
-const TW_SALES  = 'sales@tydalworks.com';
-const TW_SUPPORT = 'support@tydalworks.com';
 
 function page_head(string $title, string $description, string $icon = 'master'): void { ?>
 <!DOCTYPE html>
@@ -74,7 +73,7 @@ function page_head(string $title, string $description, string $icon = 'master'):
 <main>
 <?php }
 
-function page_foot(): void { $P = $GLOBALS['TW_PRODUCTS']; ?>
+function page_foot(): void { $P = $GLOBALS['TW_PRODUCTS']; $c = tw_company(); ?>
 </main>
 <footer class="foot" id="contact">
   <div class="wrap foot-in">
@@ -84,7 +83,6 @@ function page_foot(): void { $P = $GLOBALS['TW_PRODUCTS']; ?>
         <span class="wm"><b>Tydal</b><i>Works</i></span>
       </a>
       <p>IT software that keeps you ahead of the swell.</p>
-      <p class="muted">Wellington, Florida</p>
     </div>
     <div>
       <h4>Products</h4>
@@ -95,13 +93,15 @@ function page_foot(): void { $P = $GLOBALS['TW_PRODUCTS']; ?>
     <div>
       <h4>Contact</h4>
       <ul class="foot-list foot-list-1">
-        <li>Sales: <a href="mailto:<?= TW_SALES ?>"><?= TW_SALES ?></a></li>
-        <li>Support: <a href="mailto:<?= TW_SUPPORT ?>"><?= TW_SUPPORT ?></a></li>
+        <li>Sales: <a href="mailto:<?= e($c['sales']) ?>"><?= e($c['sales']) ?></a></li>
+        <li>Support: <a href="mailto:<?= e($c['support']) ?>"><?= e($c['support']) ?></a></li>
+        <?php if ($c['phone'] !== ''): ?><li>Phone: <a href="tel:<?= e(tw_tel($c['phone'])) ?>"><?= e($c['phone']) ?></a></li><?php endif; ?>
+        <?php if ($c['address'] !== ''): ?><li class="muted"><?= e($c['address']) ?></li><?php endif; ?>
         <li><a href="<?= TW_SIGNIN ?>">Sign in to your workspace</a></li>
       </ul>
     </div>
   </div>
-  <div class="wrap foot-base">© <?= date('Y') ?> TydalWorks. All rights reserved.</div>
+  <div class="wrap foot-base">© <?= date('Y') ?> <?= e($c['name']) ?>. All rights reserved.</div>
 </footer>
 </body>
 </html>

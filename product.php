@@ -23,11 +23,11 @@ page_head("TydalWorks {$p['name']}: {$p['short']}", $p['lead'], $slug);
           <?php if (!empty($p['signin'])): ?><a class="btn btn-ghost" href="<?= e($p['signin']) ?>">Sign in</a><?php endif; ?>
         <?php else: ?>
           <a class="btn btn-primary" href="<?= e($url) ?>">Get started with <?= e($p['name']) ?></a>
-          <a class="btn btn-ghost" href="mailto:<?= TW_SALES ?>?subject=<?= rawurlencode('TydalWorks ' . $p['name']) ?>">Talk to sales</a>
+          <a class="btn btn-ghost" href="mailto:<?= e(tw_company()['sales']) ?>?subject=<?= rawurlencode('TydalWorks ' . $p['name']) ?>">Talk to sales</a>
         <?php endif; ?>
       <?php else: ?>
         <span class="pill pill-lg">Coming soon</span>
-        <a class="btn btn-ghost" href="mailto:<?= TW_SALES ?>?subject=<?= rawurlencode('TydalWorks ' . $p['name']) ?>">Ask about early access</a>
+        <a class="btn btn-ghost" href="mailto:<?= e(tw_company()['sales']) ?>?subject=<?= rawurlencode('TydalWorks ' . $p['name']) ?>">Ask about early access</a>
       <?php endif; ?>
     </div>
     <?php if (!empty($p['store'])): ?><p class="muted small">App store name: <?= e($p['store']) ?></p><?php endif; ?>
@@ -56,7 +56,7 @@ page_head("TydalWorks {$p['name']}: {$p['short']}", $p['lead'], $slug);
       <?php if ($live): ?>
         <a class="btn btn-crest" href="<?= e($p['signup'] ?? $url) ?>"><?= !empty($p['signup']) ? 'Start free trial' : 'Get started' ?></a>
       <?php else: ?>
-        <a class="btn btn-crest" href="mailto:<?= TW_SALES ?>?subject=<?= rawurlencode('TydalWorks ' . $p['name']) ?>">Talk to sales</a>
+        <a class="btn btn-crest" href="mailto:<?= e(tw_company()['sales']) ?>?subject=<?= rawurlencode('TydalWorks ' . $p['name']) ?>">Talk to sales</a>
       <?php endif; ?>
     </div>
   </div>

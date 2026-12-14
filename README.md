@@ -9,6 +9,7 @@ The TydalWorks company website, plus the master TydalWorks brand kit it is built
 | `product.php` | One page per product, served at `/products/<slug>/` (rewrite in `.htaccess`) |
 | `404.php` | Not-found page |
 | `inc/products.php` | **The product list**: names, one-line descriptions, page copy, and status (`live` or `soon`). Edit this to change a product page. |
+| `inc/company.php` | Company name, phone, address and emails, read from admin.tydalworks.com > Company details (via Desk's `/company.json`) and cached in `cache/` |
 | `inc/site.php` | Shared header, footer, helpers and logo paths |
 | `assets/site.css` | Site styles (uses the brand color variables) |
 | `logos/` | Brand kit: logos for every product. Served as-is at `https://tydalworks.com/logos/...`; index in `logos/README.md` |
