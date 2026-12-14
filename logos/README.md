@@ -1,6 +1,6 @@
 # TydalWorks brand: logos for every product
 
-The master copy of the TydalWorks brand kit (v3, Dec 13, 2026). Every product has its own folder under `logos/`, which the website serves as-is at `https://tydalworks.com/logos/<product>/...` (don't move or rename these files: links depend on them). Product repos copy their own folder from here; this repo stays the source. Colors, the brand guide and the product family sheet are in `../brand/`.
+The master copy of the TydalWorks brand kit (v4, Dec 14, 2026: adds Sign). Every product has its own folder under `logos/`, which the website serves as-is at `https://tydalworks.com/logos/<product>/...` (don't move or rename these files: links depend on them). Product repos copy their own folder from here; this repo stays the source. Colors, the brand guide and the product family sheet are in `../brand/`.
 
 | Product | Folder | What it is |
 |---|---|---|
@@ -15,6 +15,7 @@ The master copy of the TydalWorks brand kit (v3, Dec 13, 2026). Every product ha
 | Atlas | `logos/atlas/` | |
 | Flow | `logos/flow/` | |
 | Pulse | `logos/pulse/` | |
+| Sign | `logos/sign/` | Document signing (e-signatures); pen finishing a signature |
 
 ## Inside each product folder
 - `TydalWorks-<Product>-ocean.svg`: for light backgrounds

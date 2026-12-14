@@ -2,7 +2,7 @@
 
 > Start here in any new session (see `CLAUDE.md`). This file lives in the repo so work can continue from any computer.
 >
-> **Last updated:** 2026-12-14 (deploys automatically from qsvr1 `twdeploy`, site `www`)
+> **Last updated:** 2026-12-14 (Sign logo added to `logos/sign/`; not on the site yet)
 
 ## 1. What this is
 The public company site for **TydalWorks**, Aubre's SaaS company (IT service management for MSPs and IT teams). It introduces the product family and sends people to the products themselves (Desk today at desk.tydalworks.com).
@@ -47,6 +47,7 @@ The apex tydalworks.com currently still serves the **old copy of the Desk app**,
 After that, each approved change is merged to `main` and pulled on the server (or wired into the qsvr1 deploy runner like the product sites).
 
 ## 5. Next steps
+- Aubre to decide when TydalWorks Sign goes on the site (add it to `inc/products.php`; logos are ready in `logos/sign/`).
 - Aubre to review all copy, especially features and FAQ for products not yet built, the plan lists on Pricing and the Security page claims.
 - Aubre to pick which products stay available before go-live, and confirm each product's address (`url`); review the copy in `inc/products.php` and the "Why TydalWorks" claims.
 - Delete `~/tydalworks.com-old-desk` once it is no longer needed as a rollback (owner's call).
@@ -59,3 +60,4 @@ After that, each approved change is merged to `main` and pulled on the server (o
 - **2026-12-14:** Merged PR #4 (closed #1 to #3). Switched tydalworks.com to this repo (see §4).
 - **2026-12-13 (late):** Full site: products menu and phone menu, Products/Solutions/Pricing/Security/About/Contact pages, richer product pages (tagline, six features, works-with, FAQ), category labels instead of "Available now", sitemap and robots, SEO tags. First preview saved on branch `site-v1b-preview-1`.
 - **2026-12-13:** Removed the hardcoded location; footer name, phone, address and emails now come from the platform admin's Company details (`inc/company.php`). All ten products set to available (Aubre decides before go-live). Built the first version of the site on branch `site-v1b`: home page, ten product pages, 404, `.htaccess`, preview builder. Moved the logo index from `README.md` to `logos/README.md`; new top README; added this file and `CLAUDE.md`.
+- **2026-12-14:** New product **TydalWorks Sign** (document signing, e-signatures): logo, app icon, PNGs, favicon and lockups in `logos/sign/`; listed in `logos/README.md`; product family sheet in `brand/overview/` now shows 11 products. Logo files only: Sign is not in `inc/products.php` or on any page yet.
