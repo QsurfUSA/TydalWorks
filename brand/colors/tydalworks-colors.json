@@ -1,0 +1,156 @@
+{
+  "color": {
+    "brand-bars": {
+      "deep-navy": {
+        "hex": "#0B2540",
+        "rgb": [
+          11,
+          37,
+          64
+        ],
+        "use": "Bar 1 \u00b7 primary text \u00b7 glyphs on light"
+      },
+      "harbor": {
+        "hex": "#123659",
+        "rgb": [
+          18,
+          54,
+          89
+        ],
+        "use": "Bar 2"
+      },
+      "tide-teal": {
+        "hex": "#0F766E",
+        "rgb": [
+          15,
+          118,
+          110
+        ],
+        "use": "Bar 3 \u00b7 'Works' \u00b7 links"
+      },
+      "lagoon": {
+        "hex": "#14B8A6",
+        "rgb": [
+          20,
+          184,
+          166
+        ],
+        "use": "Bar 4"
+      },
+      "crest": {
+        "hex": "#2DD4BF",
+        "rgb": [
+          45,
+          212,
+          191
+        ],
+        "use": "Bar 5 \u00b7 'Works' on dark"
+      }
+    },
+    "dark-mode-bars": {
+      "dusk": {
+        "hex": "#334E73",
+        "rgb": [
+          51,
+          78,
+          115
+        ],
+        "use": "Bar 1 on dark"
+      },
+      "current": {
+        "hex": "#3B82A6",
+        "rgb": [
+          59,
+          130,
+          166
+        ],
+        "use": "Bar 2 on dark"
+      },
+      "lagoon": {
+        "hex": "#14B8A6",
+        "rgb": [
+          20,
+          184,
+          166
+        ],
+        "use": "Bar 3 on dark"
+      },
+      "crest": {
+        "hex": "#2DD4BF",
+        "rgb": [
+          45,
+          212,
+          191
+        ],
+        "use": "Bar 4 on dark"
+      },
+      "seafoam": {
+        "hex": "#99F6E4",
+        "rgb": [
+          153,
+          246,
+          228
+        ],
+        "use": "Bar 5 on dark"
+      }
+    },
+    "neutrals": {
+      "slate": {
+        "hex": "#475569",
+        "rgb": [
+          71,
+          85,
+          105
+        ],
+        "use": "Secondary text"
+      },
+      "foam": {
+        "hex": "#F4F7FA",
+        "rgb": [
+          244,
+          247,
+          250
+        ],
+        "use": "Light background"
+      },
+      "mist": {
+        "hex": "#E2E8F0",
+        "rgb": [
+          226,
+          232,
+          240
+        ],
+        "use": "Borders, dividers"
+      },
+      "white": {
+        "hex": "#FFFFFF",
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "use": "Glyphs on dark, cards"
+      }
+    }
+  },
+  "bars": {
+    "light": [
+      "#0B2540",
+      "#123659",
+      "#0F766E",
+      "#14B8A6",
+      "#2DD4BF"
+    ],
+    "dark": [
+      "#334E73",
+      "#3B82A6",
+      "#14B8A6",
+      "#2DD4BF",
+      "#99F6E4"
+    ]
+  },
+  "font": {
+    "display": "Space Grotesk (500, 700)",
+    "body": "Inter (400, 500, 600)"
+  }
+}
