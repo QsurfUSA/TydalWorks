@@ -1,0 +1,45 @@
+# tydalworks.com (Apache). The site folder on the server is a git checkout of this repo.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+ErrorDocument 404 /404.php
+
+RewriteEngine On
+
+# HTTPS and the bare domain (www → tydalworks.com).
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+RewriteRule ^ https://tydalworks.com%{REQUEST_URI} [R=301,L]
+
+# Never serve the repo's own files: .git and other dotfiles, includes, docs, sources.
+RewriteRule (^|/)\.(?!well-known/) - [F]
+RewriteRule ^(inc|dev)(/|$) - [F]
+RewriteRule ^(README|CLAUDE|HANDOFF)\.md$ - [F]
+RewriteRule \.md$ - [F]
+<FilesMatch "\.(md|lock|log|sh|ini|env|sql)$">
+  Require all denied
+</FilesMatch>
+
+# Old tydalworks.com addresses (when Desk lived here) → Desk.
+RewriteRule ^(signup|find|contact|terms|privacy|pricing|login|forgot|reset)/?$ https://desk.tydalworks.com/$1 [R=301,L,QSA]
+RewriteRule ^company\.json$ https://desk.tydalworks.com/company.json [R=302,L]
+
+# Product pages: /products/<slug>
+RewriteRule ^products/?$ https://tydalworks.com/#products [R=302,NE,L]
+RewriteRule ^products/([a-z]+)/?$ product.php?p=$1 [L,QSA]
+
+RewriteRule ^favicon\.ico$ logos/master/TydalWorks-Master-favicon.ico [L]
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  <FilesMatch "\.(svg|png|ico|woff2|css)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType image/svg+xml .svg
+  AddType font/woff2 .woff2
+</IfModule>

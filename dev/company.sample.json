@@ -1,0 +1,6 @@
+{
+  "name": "TydalWorks, LLC",
+  "address": {"lines": ["700 S Rosemary Ave., Ste. 204", "West Palm Beach, FL 33401"], "one_line": "700 S Rosemary Ave., Ste. 204, West Palm Beach, FL 33401"},
+  "phone": "",
+  "emails": {"sales": "sales@tydalworks.com", "support": "support@tydalworks.com"}
+}
