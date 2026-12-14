@@ -43,13 +43,18 @@ function tw_company(): array
     }
 
     $d = $json ? (json_decode($json, true) ?: []) : [];
-    return $c = [
+    $c = [
         'name'    => trim((string)($d['name'] ?? '')) ?: $defaults['name'],
         'phone'   => trim((string)($d['phone'] ?? '')),
         'address' => trim((string)($d['address']['one_line'] ?? '')),
+        'lines'   => array_values(array_filter(array_map('trim', (array)($d['address']['lines'] ?? [])), 'strlen')),
         'sales'   => trim((string)($d['emails']['sales'] ?? '')) ?: $defaults['sales'],
         'support' => trim((string)($d['emails']['support'] ?? '')) ?: $defaults['support'],
     ];
+    $c['security'] = trim((string)($d['emails']['security'] ?? '')) ?: $c['support'];
+    $c['privacy']  = trim((string)($d['emails']['privacy'] ?? '')) ?: $c['support'];
+    $c['accounting'] = trim((string)($d['emails']['accounting'] ?? '')) ?: $c['support'];
+    return $c;
 }
 
 function tw_tel(string $phone): string { return preg_replace('/[^0-9+]/', '', $phone); }

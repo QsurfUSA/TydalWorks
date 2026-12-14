@@ -5,12 +5,13 @@ The TydalWorks company website, plus the master TydalWorks brand kit it is built
 ## What's here
 | Path | What |
 |---|---|
-| `index.php` | Home page: hero, product family, why TydalWorks, Desk call to action |
-| `product.php` | One page per product, served at `/products/<slug>/` (rewrite in `.htaccess`) |
-| `404.php` | Not-found page |
-| `inc/products.php` | **The product list**: names, one-line descriptions, page copy, and status (`live` or `soon`). Edit this to change a product page. |
+| `index.php` | Home page: hero, product groups, how products work together, white-label, why, getting started, FAQ |
+| `products.php`, `solutions.php`, `pricing.php`, `security.php`, `about.php`, `contact.php` | Pages served at `/products/`, `/solutions/`, `/pricing/`, `/security/`, `/about/`, `/contact/` (list in `TW_PAGES`, rewrites in `.htaccess`) |
+| `product.php` | One page per product, served at `/products/<slug>/` |
+| `404.php`, `sitemap.php`, `robots.txt` | Not-found page, `/sitemap.xml`, robots |
+| `inc/products.php` | **The product list**: names, categories, taglines, features, FAQ, related products and status (`live` or `soon`). Edit this to change a product page. |
 | `inc/company.php` | Company name, phone, address and emails, read from admin.tydalworks.com > Company details (via Desk's `/company.json`) and cached in `cache/` |
-| `inc/site.php` | Shared header, footer, helpers and logo paths |
+| `inc/site.php` | Shared header (products menu, phone menu), footer, helpers, logo paths and links to Desk (trial, sign-in, prices, terms, privacy, contact form) |
 | `assets/site.css` | Site styles (uses the brand color variables) |
 | `logos/` | Brand kit: logos for every product. Served as-is at `https://tydalworks.com/logos/...`; index in `logos/README.md` |
 | `brand/` | Brand colors (`brand/colors/tydalworks-colors.css` is loaded by every page), brand guide and product family sheet |
@@ -28,7 +29,7 @@ Plain PHP 8 with no framework, database or build step. The web directory is the 
 php -S 127.0.0.1:8090            # then open http://127.0.0.1:8090/
 php tools/build_preview.php /tmp/tw-preview   # static copy with relative links
 ```
-The PHP dev server ignores `.htaccess`, so open product pages as `/product.php?p=desk` locally.
+The PHP dev server ignores `.htaccess`, so open pages as `/pricing.php` and product pages as `/product.php?p=desk` locally.
 
 ## Public repo
 Never commit config files, keys, passwords or server details. See `CLAUDE.md`.

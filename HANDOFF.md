@@ -17,6 +17,9 @@ The same repo is the **master brand kit**: `logos/<product>/` for every product 
 - **Colors** come from `brand/colors/tydalworks-colors.css`; fonts are Space Grotesk and Inter from Google Fonts.
 - **Plain PHP**, no framework, database, config file or build step. All product content is in `inc/products.php`.
 - **Tagline:** "IT software that keeps you ahead of the swell." (from the product family sheet).
+- **Pages:** home, Products, Solutions, Pricing, Security, About, Contact, ten product pages, 404, `/sitemap.xml`. Product cards show "Explore <Product>" and products are grouped by category (Service management, Monitoring & management, Identity & security, Platform) instead of an "Available now" label.
+- **Pricing page shows no prices.** Prices live in the platform admin; the page explains per-technician billing and links to `desk.tydalworks.com/pricing`. The plan lists on the page (what is included or an add-on per plan) are a draft for Aubre to check.
+- **Terms, privacy and the contact form** link to Desk (`/terms`, `/privacy`, `/contact`); no copies here.
 - **Product status (Aubre, 2026-12-13):** build with every product available; he decides before go-live which ones to switch to `soon` in `inc/products.php`. Available products link to their own site (`url`, default `https://<slug>.tydalworks.com/`); Desk also has trial and sign-in links to desk.tydalworks.com. `soon` shows "Coming soon" plus an email to sales@.
 - **Company details** (legal name, phone, mailing address, sales and support emails) are never typed into this repo. They come from admin.tydalworks.com > Settings > Company details, which Desk publishes at `https://desk.tydalworks.com/company.json` (admin.tydalworks.com sends other paths to desk). `inc/company.php` fetches it server-side, keeps the last good copy in `cache/` (gitignored and blocked) for an hour, and keeps showing that copy if Desk is down. Phone and address are left off when blank; emails fall back to sales@ and support@. No city or address is hardcoded.
 - **Sign in** in the header goes to `https://desk.tydalworks.com/find`.
@@ -39,9 +42,11 @@ The apex tydalworks.com currently still serves the **old copy of the Desk app**,
 After that, each approved change is merged to `main` and pulled on the server (or wired into the qsvr1 deploy runner like the product sites).
 
 ## 5. Next steps
+- Aubre to review all copy, especially features and FAQ for products not yet built, the plan lists on Pricing and the Security page claims.
 - Aubre to pick which products stay available before go-live, and confirm each product's address (`url`); review the copy in `inc/products.php` and the "Why TydalWorks" claims.
 - Pricing, contact form, terms and privacy pages (Desk has its own at desk.tydalworks.com).
 - Do the switch-over in §4.
 
 ## 6. Session log
+- **2026-12-13 (late):** Full site: products menu and phone menu, Products/Solutions/Pricing/Security/About/Contact pages, richer product pages (tagline, six features, works-with, FAQ), category labels instead of "Available now", sitemap and robots, SEO tags. First preview saved on branch `site-v1b-preview-1`.
 - **2026-12-13:** Removed the hardcoded location; footer name, phone, address and emails now come from the platform admin's Company details (`inc/company.php`). All ten products set to available (Aubre decides before go-live). Built the first version of the site on branch `site-v1b`: home page, ten product pages, 404, `.htaccess`, preview builder. Moved the logo index from `README.md` to `logos/README.md`; new top README; added this file and `CLAUDE.md`.

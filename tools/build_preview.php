@@ -24,12 +24,14 @@ function put(string $path, string $html): void {
 
 require_once "$root/inc/site.php";
 put("$out/index.html", render("$root/index.php", ''));
+foreach (TW_PAGES as $slug => [$label, $file]) put("$out/$slug/index.html", render("$root/$file", '../'));
+put("$out/404.html", render("$root/404.php", ''));
 foreach (array_keys($GLOBALS['TW_PRODUCTS']) as $slug) {
     put("$out/products/$slug/index.html", render("$root/product.php", '../../', $slug));
 }
 
 // Copy what the pages load: stylesheet, brand colors, SVG marks, lockups and favicons.
-$copy = ['assets/site.css', 'brand/colors/tydalworks-colors.css'];
+$copy = ['assets/site.css', 'brand/colors/tydalworks-colors.css', 'brand/overview/TydalWorks-product-family-light.svg'];
 foreach (glob("$root/logos/*/{*.svg,*.ico,lockups/*.svg}", GLOB_BRACE) as $f) $copy[] = substr($f, strlen($root) + 1);
 $copy[] = 'logos/master/PNG/TydalWorks-Master-app-icon-256.png';
 foreach ($copy as $rel) { @mkdir(dirname("$out/$rel"), 0777, true); copy("$root/$rel", "$out/$rel"); }
