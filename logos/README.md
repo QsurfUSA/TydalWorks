@@ -1,0 +1,37 @@
+# TydalWorks logos: every product
+
+The master copy of the TydalWorks brand kit (v3, Dec 13, 2026). Every product has its own folder here, served at `https://tydalworks.com/logos/<product>/…`. Product repos copy their own folder from here; this repo stays the source.
+
+| Product | Folder | What it is |
+|---|---|---|
+| TydalWorks (company) | `logos/master/` | Master mark: five bars, no symbol. Footers and "Powered by TydalWorks" |
+| Hub | `logos/hub/` | |
+| Desk | `logos/desk/` | Help desk |
+| Nodes | `logos/nodes/` | RMM |
+| Token | `logos/token/` | Authenticator app (formerly "Authenticator"); also has `animation/` |
+| ID | `logos/id/` | |
+| Vault | `logos/vault/` | |
+| Shield | `logos/shield/` | |
+| Atlas | `logos/atlas/` | |
+| Flow | `logos/flow/` | |
+| Pulse | `logos/pulse/` | |
+
+## Inside each product folder
+- `TydalWorks-<Product>-ocean.svg`: for light backgrounds
+- `TydalWorks-<Product>-dark.svg`: for navy or dark backgrounds
+- `TydalWorks-<Product>-app-icon.svg`: navy rounded tile (home screen, app stores)
+- `TydalWorks-<Product>-favicon.ico`
+- `PNG/`: ocean, dark and app-icon at 64, 128, 256, 512, 1024 px
+- `lockups/`: the mark with "TydalWorks <Product>" beside it (Option B: "Tydal" in ink, "Works" in teal, product name in ink), `-ocean.svg` for light backgrounds, `-dark.svg` for dark, plus `lockups/PNG/` at 128 and 512 px tall. Not in `master/`.
+
+## Token animation (`logos/token/animation/`)
+- `TydalWorks-Token-lock-{ocean,dark}.svg`: plays once on the launch splash, before the Token screen opens
+- `TydalWorks-Token-unlock-{ocean,dark}.svg`: plays once after the passkey is accepted
+- `-loop.svg`: looping previews; `-dark-sky.svg`: dark version with a sky-blue key
+- `Video/` (MP4, GIF) and `Sequence/` (full phone flows); details in `animation/README.md`
+
+## Rules
+- Use the files as they are: don't redraw, recolor or stretch a mark. Ocean on light, dark on navy.
+- Product name next to the mark: "TydalWorks <Product>", with "Works" in Tide Teal #0F766E on light and Crest #2DD4BF on dark.
+- Colors: `brand/colors/tydalworks-colors.css` and `.json`. Full guide: `brand/TydalWorks-Brand-Guide.pdf`. Product family sheet: `brand/overview/`.
+- Don't hotlink from GitHub: copy the folder into the product's own repo. The website uses these files directly (header: `master/`; product pages: each product's mark and lockup).
