@@ -2,7 +2,7 @@
 
 > Start here in any new session (see `CLAUDE.md`). This file lives in the repo so work can continue from any computer.
 >
-> **Last updated:** 2026-12-13 (first version of the site, on branch `site-v1`, awaiting Aubre's approval)
+> **Last updated:** 2026-12-13 (first version of the site, on branch `site-v1b`, awaiting Aubre's approval)
 
 ## 1. What this is
 The public company site for **TydalWorks**, Aubre's SaaS company (IT service management for MSPs and IT teams). It introduces the product family and sends people to the products themselves (Desk today at desk.tydalworks.com).
@@ -42,4 +42,4 @@ After that, each approved change is merged to `main` and pulled on the server (o
 - Do the switch-over in §4.
 
 ## 6. Session log
-- **2026-12-13:** Built the first version of the site on branch `site-v1`: home page, ten product pages, 404, `.htaccess`, preview builder. Moved the logo index from `README.md` to `logos/README.md`; new top README; added this file and `CLAUDE.md`.
+- **2026-12-13:** Built the first version of the site on branch `site-v1b`: home page, ten product pages, 404, `.htaccess`, preview builder. Moved the logo index from `README.md` to `logos/README.md`; new top README; added this file and `CLAUDE.md`.
