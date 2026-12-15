@@ -57,7 +57,8 @@ return [
         'pairs' => ['nodes', 'flow', 'atlas'],
     ],
     'sign' => [
-        'name' => 'Sign', 'category' => 'service', 'status' => 'soon',
+        'name' => 'Sign', 'category' => 'service', 'status' => 'live',
+        'url' => 'https://sign.tydalworks.com/',
         'short' => 'Electronic signatures',
         'tagline' => 'Signed, sealed, delivered.',
         'lead' => 'Send contracts, approvals and forms for electronic signature, track every signer, and keep the signed copy with the record it belongs to.',
