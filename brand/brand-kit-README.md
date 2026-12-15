@@ -91,3 +91,4 @@ Product marks: Direction D (Vault's wave on every product, the product glyph cut
 - Use the ocean version on white or Foam, and the dark version on Deep Navy.
 - Keep clear space around a mark of at least one bar width (1/8 of the mark).
 - Below 32 px, use the app icon (favicon), not the bare mark.
+- **App icon exception (Token and Sign, Dec 15, 2026):** their symbols sit inside the bars, so the logo is wide and short and looked small in the tile. Their app icons (and the favicons made from them) center the logo and draw it at 125% of the other icons' scale (`scale(0.9)` instead of `0.72`). Logos, lockups and everything else keep the shared bars and baseline.
