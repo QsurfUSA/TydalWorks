@@ -2,7 +2,7 @@
 
 > Start here in any new session (see `CLAUDE.md`). This file lives in the repo so work can continue from any computer.
 >
-> **Last updated:** 2026-12-14 (deploys automatically from qsvr1 `twdeploy`, site `www`)
+> **Last updated:** 2026-12-15 (brand kit v4.3: Token and Sign app icons centered at 125%; deploys automatically from qsvr1 `twdeploy`, site `www`)
 
 ## 1. What this is
 The public company site for **TydalWorks**, Aubre's SaaS company (IT service management for MSPs and IT teams). It introduces the product family and sends people to the products themselves (Desk today at desk.tydalworks.com).
@@ -60,3 +60,4 @@ After that, each approved change is merged to `main` and pulled on the server (o
 - **2026-12-14:** Merged PR #4 (closed #1 to #3). Switched tydalworks.com to this repo (see §4).
 - **2026-12-13 (late):** Full site: products menu and phone menu, Products/Solutions/Pricing/Security/About/Contact pages, richer product pages (tagline, six features, works-with, FAQ), category labels instead of "Available now", sitemap and robots, SEO tags. First preview saved on branch `site-v1b-preview-1`.
 - **2026-12-13:** Removed the hardcoded location; footer name, phone, address and emails now come from the platform admin's Company details (`inc/company.php`). All ten products set to available (Aubre decides before go-live). Built the first version of the site on branch `site-v1b`: home page, ten product pages, 404, `.htaccess`, preview builder. Moved the logo index from `README.md` to `logos/README.md`; new top README; added this file and `CLAUDE.md`.
+- **2026-12-15:** Brand kit v4.3. Token and Sign app icons (SVG, PNG 64 to 1024) and favicons redrawn with the logo centered in the tile at 125%, because their logos are wide and short and looked small next to the other products. Logos and lockups unchanged. About page image description now lists Sign.

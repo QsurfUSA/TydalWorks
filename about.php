@@ -30,7 +30,7 @@ page_head('About · TydalWorks', 'TydalWorks builds IT software for managed serv
 <section class="section section-foam">
   <div class="wrap">
     <div class="head"><h2>The brand</h2><p class="sub">The five bars of the TydalWorks mark are a rising tide. Each product adds its own symbol above the wave.</p></div>
-    <img class="family" src="<?= u('brand/overview/TydalWorks-product-family-light.svg') ?>" alt="The TydalWorks product family: Hub, Desk, Nodes, Pulse, ID, Flow, Atlas, Shield, Vault and Token" loading="lazy">
+    <img class="family" src="<?= u('brand/overview/TydalWorks-product-family-light.svg') ?>" alt="The TydalWorks product family: Hub, Desk, Nodes, Pulse, ID, Flow, Atlas, Shield, Vault, Token and Sign" loading="lazy">
     <p class="center small">Press and partners: for logos and brand guidelines, email <a href="mailto:<?= e($c['sales']) ?>"><?= e($c['sales']) ?></a>.</p>
   </div>
 </section>
