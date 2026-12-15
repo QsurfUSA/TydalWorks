@@ -27,13 +27,18 @@ const TW_PAGES = [
 function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 
 // Link to a file or page on this site, e.g. u('logos/master/TydalWorks-Master-ocean.svg').
-function u(string $path = ''): string { return $GLOBALS['TW_BASE'] . ltrim($path, '/'); }
+function u(string $path = ''): string {
+    $path = ltrim($path, '/');
+    // Images and stylesheets get ?v=<file time>, so a changed logo reaches browsers and Cloudflare at once.
+    if (preg_match('/\.(svg|png|ico|css)$/', $path)) {
+        $f = dirname(__DIR__) . '/' . $path;
+        if (is_file($f)) return $GLOBALS['TW_BASE'] . $path . '?v=' . filemtime($f);
+    }
+    return $GLOBALS['TW_BASE'] . $path;
+}
 
 // Stylesheets with ?v=<file time>, so browsers and Cloudflare fetch a changed file right after a deploy.
-function asset(string $path): string {
-    $f = dirname(__DIR__) . '/' . ltrim($path, '/');
-    return u($path) . (is_file($f) ? '?v=' . filemtime($f) : '');
-}
+function asset(string $path): string { return u($path); }
 
 function home_url(string $hash = ''): string { return ($GLOBALS['TW_PRETTY'] ? u('') : u('index.html')) . $hash; }
 function page_url(string $slug, string $hash = ''): string {
