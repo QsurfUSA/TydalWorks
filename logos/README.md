@@ -7,6 +7,7 @@ The master copy of the TydalWorks brand kit (v3, Dec 13, 2026). Every product ha
 | TydalWorks (company) | `logos/master/` | Master mark: five bars, no symbol. Footers and "Powered by TydalWorks" |
 | Hub | `logos/hub/` | |
 | Desk | `logos/desk/` | Help desk |
+| Sign | `logos/sign/` | Electronic signatures (added Dec 14, 2026) |
 | Nodes | `logos/nodes/` | RMM |
 | Token | `logos/token/` | Authenticator app (formerly "Authenticator"); also has `animation/` |
 | ID | `logos/id/` | |

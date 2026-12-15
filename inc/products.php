@@ -56,6 +56,25 @@ return [
         ],
         'pairs' => ['nodes', 'flow', 'atlas'],
     ],
+    'sign' => [
+        'name' => 'Sign', 'category' => 'service', 'status' => 'soon',
+        'short' => 'Electronic signatures',
+        'tagline' => 'Signed, sealed, delivered.',
+        'lead' => 'Send contracts, approvals and forms for electronic signature, track every signer, and keep the signed copy with the record it belongs to.',
+        'features' => [
+            ['Send for signature', 'Upload a document, place signature, initial, date and text fields, and send it to one or many signers.'],
+            ['Signing order', 'Set who signs first, who signs together and who only needs a copy.'],
+            ['Sign on any device', 'Signers open a secure link and sign in their browser, on a phone or a computer, without an account.'],
+            ['Templates', 'Reuse your contracts, onboarding packs and approval forms with the fields already in place.'],
+            ['Audit trail', 'Every view, signature and change is time-stamped, with a completion certificate on every finished document.'],
+            ['Your brand', 'Signing pages and emails carry your client\'s logo and colors, not ours.'],
+        ],
+        'faq' => [
+            ['Do signers need an account?', 'No. Signers get a secure link by email and sign in their browser.'],
+            ['Does it work with Desk?', 'Send a document for signature from a ticket or request, and the signed copy is attached when everyone has signed.'],
+        ],
+        'pairs' => ['desk', 'id', 'vault'],
+    ],
     'nodes' => [
         'name' => 'Nodes', 'category' => 'ops', 'status' => 'live',
         'short' => 'Remote monitoring & management',
