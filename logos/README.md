@@ -23,7 +23,7 @@ The master copy of the TydalWorks brand kit (v4.2, Dec 14, 2026; full notes in `
 - `TydalWorks-<Product>-app-icon.svg`: navy rounded tile (home screen, app stores)
 - `TydalWorks-<Product>-favicon.ico`
 - `PNG/`: ocean, dark and app-icon at 64, 128, 256, 512, 1024 px
-- `lockups/`: the mark with "TydalWorks <Product>" beside it (Option B: "Tydal" in ink, "Works" in teal, product name in ink), `-ocean.svg` for light backgrounds, `-dark.svg` for dark, plus `lockups/PNG/` at 128 and 512 px tall. Not in `master/`.
+- `lockups/`: the mark with "TydalWorks <Product>" beside it (Option B: "Tydal" in ink, "Works" in teal, product name in ink), `-ocean.svg` for light backgrounds, `-dark.svg` for dark, plus `lockups/PNG/` at 128 and 512 px tall. In `master/` the lockup is the company lockup: the master mark with "TydalWorks" only (website header, email signatures, invoices).
 
 ## Sign animation (`logos/sign/animation/`)
 - `TydalWorks-Sign-sign-{ocean,dark}.svg`: the pen writes the signature and settles into the logo (3.0 s, plays once); `-loop.svg` for previews

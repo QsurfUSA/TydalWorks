@@ -64,6 +64,7 @@ Product marks: Direction D (Vault's wave on every product, the product glyph cut
 - Text is 28 units tall on the 64-unit mark, baseline at 42.5, starting 14 units after the bars.
 - Teal is only ever on "Works"; the product name is never teal.
 - Products: Desk, Vault, Nodes, ID, Hub, Shield, Atlas, Flow, Pulse, Token, Sign.
+- Company lockup: `TydalWorks-Master-lockup-{ocean,dark}.svg` (+ PNG 128 and 512 px tall): the master mark with "TydalWorks" only, same type and colors. Text is centred on the master bars (baseline 46.8 instead of 42.5), because the master bars sit lower than the product bars. Use it for the website header, email signatures, invoices and anything that speaks for the company rather than one product.
 
 ## Colors
 | Group | Name | Hex | RGB | Use |
