@@ -79,7 +79,7 @@ page_head('TydalWorks: IT software that keeps you ahead of the swell',
         <div class="portal-h">How can we help today?</div>
         <div class="portal-search">Search answers or describe the problem</div>
         <div class="portal-tiles"><span>Report an issue</span><span>Request software</span><span>New starter</span><span>My requests</span></div>
-        <div class="portal-foot">Powered by <img src="<?= mark('master') ?>" alt="" width="14" height="14"> TydalWorks</div>
+        <div class="portal-foot">Powered by <img src="<?= app_icon('master') ?>" alt="" width="16" height="16"> TydalWorks</div>
       </div>
     </div>
     <div>

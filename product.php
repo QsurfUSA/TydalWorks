@@ -34,7 +34,11 @@ page_head("TydalWorks {$p['name']}: {$p['short']}", $p['lead'], $slug, 'products
       <?php if (!empty($p['store'])): ?><p class="muted small">In app stores as "<?= e($p['store']) ?>"</p><?php endif; ?>
     </div>
     <div class="ptile" aria-hidden="true">
+      <?php if (!empty($p['anim'])): ?>
+      <img class="ptile-anim" src="<?= u($p['anim']) ?>" alt="" width="132" height="132">
+      <?php else: ?>
       <img class="ptile-icon" src="<?= u("logos/$slug/TydalWorks-{$p['name']}-app-icon.svg") ?>" alt="">
+      <?php endif; ?>
       <ul>
         <?php foreach (array_slice($p['features'], 0, 3) as [$h]): ?><li><?= e($h) ?></li><?php endforeach; ?>
       </ul>
@@ -48,7 +52,7 @@ page_head("TydalWorks {$p['name']}: {$p['short']}", $p['lead'], $slug, 'products
     <div class="head"><p class="eyebrow">Features</p><h2>What <?= pname($slug) ?> does</h2></div>
     <div class="features">
       <?php foreach ($p['features'] as $i => [$h, $t]): ?>
-        <div class="feature"><span class="fnum" aria-hidden="true"><img src="<?= mark($slug) ?>" alt="" width="28" height="28"></span><h3><?= e($h) ?></h3><p><?= e($t) ?></p></div>
+        <div class="feature"><span class="fnum" aria-hidden="true"><img src="<?= app_icon($slug) ?>" alt="" width="28" height="28"></span><h3><?= e($h) ?></h3><p><?= e($t) ?></p></div>
       <?php endforeach; ?>
     </div>
   </div>
