@@ -52,6 +52,7 @@ After that, each approved change is merged to `main` and pulled on the server (o
 - Delete `~/tydalworks.com-old-desk` once it is no longer needed as a rollback (owner's call).
 
 ## 6. Session log
+- **2026-12-15:** Brand pass against the kit: product descriptors use the kit's "Covers" wording; marks shown below 32 px use the app icon (`app_icon()`); Sign's product page shows its signing animation (`anim` in `inc/products.php`).
 - **2026-12-14:** Brand kit v4.2 added: official Sign mark, lockups and animation (`logos/sign/`), updated Token files, product family sheet with Sign, kit README in `brand/brand-kit-README.md`. Sign added to `inc/products.php` (Service management, live, linking to https://sign.tydalworks.com/); the home dial spaces icons by product count. `brand/TydalWorks-Brand-Guide.pdf` is still the v3 guide.
 - **2026-12-14:** Added this repo to qsvr1's "qsvr1 deploy checks" token so deploys show on GitHub.
 - **2026-12-14:** Animated the home page dial (#6). Stylesheets now versioned by file time.

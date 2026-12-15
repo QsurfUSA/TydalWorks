@@ -3,6 +3,8 @@
 // slug = folder under logos/ and the page address (/products/<slug>/).
 // status: 'live' shows the product's links; 'soon' shows "Coming soon" and a sales contact.
 // url: the product's own site (default https://<slug>.tydalworks.com/). signup/signin: optional extra buttons.
+// anim: optional animated mark from logos/<slug>/animation/, shown on the product page.
+// short: the "Covers" wording from brand/brand-kit-README.md.
 // category: key from tw_categories(). features: six [title, text]. faq: [question, answer]. pairs: products it works with.
 
 function tw_categories(): array
@@ -59,7 +61,8 @@ return [
     'sign' => [
         'name' => 'Sign', 'category' => 'service', 'status' => 'live',
         'url' => 'https://sign.tydalworks.com/',
-        'short' => 'Electronic signatures',
+        'short' => 'Document signing & e-signatures',
+        'anim' => 'logos/sign/animation/TydalWorks-Sign-sign-dark.svg',
         'tagline' => 'Signed, sealed, delivered.',
         'lead' => 'Send contracts, approvals and forms for electronic signature, track every signer, and keep the signed copy with the record it belongs to.',
         'features' => [
@@ -78,7 +81,7 @@ return [
     ],
     'nodes' => [
         'name' => 'Nodes', 'category' => 'ops', 'status' => 'live',
-        'short' => 'Remote monitoring & management',
+        'short' => 'Remote monitoring & management (RMM)',
         'tagline' => 'Every endpoint, in reach.',
         'lead' => 'Keep every endpoint healthy: monitor, patch and reach your devices from anywhere, and turn problems into tickets before users notice.',
         'features' => [
@@ -211,7 +214,7 @@ return [
     ],
     'token' => [
         'name' => 'Token', 'category' => 'security', 'status' => 'live',
-        'short' => 'Authenticator: codes & sign-in approvals',
+        'short' => 'Authenticator: two-step codes & sign-in approvals',
         'store' => 'TydalWorks Token: Authenticator',
         'tagline' => 'Approve with a tap.',
         'lead' => 'Two-step codes and one-tap sign-in approvals for your TydalWorks account and any app that supports authenticator codes.',

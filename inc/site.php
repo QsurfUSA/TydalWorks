@@ -49,6 +49,8 @@ function product_site(string $slug): string {
 function pfile(string $slug): string { return $slug === 'master' ? 'Master' : $GLOBALS['TW_PRODUCTS'][$slug]['name']; }
 function mark(string $slug, string $variant = 'ocean'): string { return u("logos/$slug/TydalWorks-" . pfile($slug) . "-$variant.svg"); }
 function lockup(string $slug, string $variant = 'ocean'): string { return u("logos/$slug/lockups/TydalWorks-" . pfile($slug) . "-lockup-$variant.svg"); }
+// The kit's rule: below 32 px use the app icon, not the bare mark.
+function app_icon(string $slug): string { return u("logos/$slug/TydalWorks-" . pfile($slug) . "-app-icon.svg"); }
 function favicon(string $slug): string { return u("logos/$slug/TydalWorks-" . pfile($slug) . "-favicon.ico"); }
 
 // "TydalWorks <Product>" in brand colors: "Tydal" ink, "Works" teal (Crest on dark), product name ink, never teal.
@@ -124,7 +126,7 @@ function page_head(string $title, string $description, string $icon = 'master', 
         <div class="mnav-panel">
           <a href="<?= page_url('products') ?>">All products</a>
           <div class="mnav-grid">
-            <?php foreach ($GLOBALS['TW_PRODUCTS'] as $s => $p): ?><a href="<?= product_url($s) ?>"><img src="<?= mark($s) ?>" alt="" width="24" height="24"><?= e($p['name']) ?></a><?php endforeach; ?>
+            <?php foreach ($GLOBALS['TW_PRODUCTS'] as $s => $p): ?><a href="<?= product_url($s) ?>"><img src="<?= app_icon($s) ?>" alt="" width="24" height="24"><?= e($p['name']) ?></a><?php endforeach; ?>
           </div>
           <?php foreach (['solutions', 'pricing', 'security', 'about', 'contact'] as $s): ?><a href="<?= page_url($s) ?>"><?= e(TW_PAGES[$s][0]) ?></a><?php endforeach; ?>
           <a href="<?= TW_SIGNIN ?>">Sign in</a>

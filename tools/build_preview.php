@@ -32,7 +32,7 @@ foreach (array_keys($GLOBALS['TW_PRODUCTS']) as $slug) {
 
 // Copy what the pages load: stylesheet, brand colors, SVG marks, lockups and favicons.
 $copy = ['assets/site.css', 'brand/colors/tydalworks-colors.css', 'brand/overview/TydalWorks-product-family-light.svg'];
-foreach (glob("$root/logos/*/{*.svg,*.ico,lockups/*.svg}", GLOB_BRACE) as $f) $copy[] = substr($f, strlen($root) + 1);
+foreach (glob("$root/logos/*/{*.svg,*.ico,lockups/*.svg,animation/*.svg}", GLOB_BRACE) as $f) $copy[] = substr($f, strlen($root) + 1);
 $copy[] = 'logos/master/PNG/TydalWorks-Master-app-icon-256.png';
 foreach ($copy as $rel) { @mkdir(dirname("$out/$rel"), 0777, true); copy("$root/$rel", "$out/$rel"); }
 echo "Preview written to $out (" . count($copy) . " assets)\n";
