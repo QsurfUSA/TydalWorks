@@ -3,7 +3,7 @@
 Product marks: Direction D (Vault's wave on every product, the product glyph cut in with a clean gap).
 
 ## What's inside
-- `Marks/<Product>/`: Master, Hub, Desk, Nodes, Pulse, ID, Flow, Atlas, Shield, Vault, Token
+- `Marks/<Product>/`: Master, Hub, Desk, Nodes, Pulse, ID, Flow, Atlas, Shield, Vault, Token, Sign
   - `*-ocean.svg`: for light backgrounds
   - `*-dark.svg`: for navy or dark backgrounds (white glyph, lighter bars)
   - `*-app-icon.svg`: rounded navy tile, for app stores, launchers and favicons
@@ -25,6 +25,7 @@ Product marks: Direction D (Vault's wave on every product, the product glyph cut
 | Shield | Protection & compliance | Shield with check |
 | Vault | Password manager | Padlock shackle (no cut) |
 | Token | Authenticator: two-step codes & sign-in approvals (app store name: TydalWorks Token: Authenticator) | Key lying across the wave, teeth down by the tip, stopping just in front of a keyhole cut in bar 4 |
+| Sign | Document signing & e-signatures | Fountain pen finishing a low signature that runs in from the left edge; the bars sit on the signature |
 
 ### Nodes construction (64 x 64 grid, added 2026-12-12)
 - Screen: rounded rect 34 x 19 at (15, 3.5), corner radius 4, stroke 5
@@ -42,6 +43,14 @@ Product marks: Direction D (Vault's wave on every product, the product glyph cut
 - Keyhole knocked out of bar 4: circle (43, 40) r 2.4 plus slot M43 40 V46.5, width 2.8
 - Mask: bow and blade stroked 9.5 (5 wider) cut from Vault's bars
 
+### Sign construction (64 x 64 grid, added 2026-12-14)
+- Pen: solid fountain pen, 45 degrees, tip at (40, 55.5), drawn at 66% of a 42-unit pen; details cut out as negative space: nib hole, slit, three bands.
+- Signature: 2.2-unit stroke, four low waves (2.2 high) from x 6 to the pen's tip, centred on y 55.5; nothing is written right of the tip.
+- Gap: 1.5 units around the pen and the signature (finer than the 2.5 on other marks, to suit the thin pen and line).
+- Bars: everything below the signature, left of the tip, is trimmed away so the bars sit on it; bars 4 and 5 keep their full height.
+- Favicon: the ocean mark (the signature and nib details soften at 16 px; the pen still reads).
+- Animation: `Marks/Sign/Animation/` has the signing animation (pen writes the signature, handle wobbles; 3.0 s, light and dark, SVG, MP4, GIF); see its README.
+
 ## Lockups (mark + name), Option B
 `Lockups/` holds a horizontal lockup for every product, with the text outlined (no font needed): `TydalWorks-<Product>-lockup-ocean.svg` for light backgrounds and `-dark.svg` for navy, plus transparent PNGs at 128 and 512 px tall.
 
@@ -54,7 +63,7 @@ Product marks: Direction D (Vault's wave on every product, the product glyph cut
 - One word space between "TydalWorks" and the product; letter spacing -3%.
 - Text is 28 units tall on the 64-unit mark, baseline at 42.5, starting 14 units after the bars.
 - Teal is only ever on "Works"; the product name is never teal.
-- Products: Desk, Vault, Nodes, ID, Hub, Shield, Atlas, Flow, Pulse, Token.
+- Products: Desk, Vault, Nodes, ID, Hub, Shield, Atlas, Flow, Pulse, Token, Sign.
 
 ## Colors
 | Group | Name | Hex | RGB | Use |

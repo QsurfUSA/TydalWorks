@@ -52,7 +52,7 @@ After that, each approved change is merged to `main` and pulled on the server (o
 - Delete `~/tydalworks.com-old-desk` once it is no longer needed as a rollback (owner's call).
 
 ## 6. Session log
-- **2026-12-14:** Added TydalWorks Sign (electronic signatures): new `logos/sign/` kit drawn in the same system (five bars, a signature and pen above, knocked out of the bars; lockups use the same Space Grotesk outlines as the others), product entry in `inc/products.php` (Service management, status `soon`), dial spacing now follows the product count. The product family sheet in `brand/overview/` does not include Sign yet.
+- **2026-12-14:** Brand kit v4.2 added: official Sign mark, lockups and animation (`logos/sign/`), updated Token files, product family sheet with Sign, kit README in `brand/brand-kit-README.md`. Sign added to `inc/products.php` (Service management, status `soon`); the home dial spaces icons by product count. `brand/TydalWorks-Brand-Guide.pdf` is still the v3 guide.
 - **2026-12-14:** Added this repo to qsvr1's "qsvr1 deploy checks" token so deploys show on GitHub.
 - **2026-12-14:** Animated the home page dial (#6). Stylesheets now versioned by file time.
 - **2026-12-14:** Site added to qsvr1 `twdeploy` as `www`; first deploy 2abe1e6 OK.
