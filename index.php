@@ -2,14 +2,14 @@
 require_once __DIR__ . '/inc/site.php';
 $P = $GLOBALS['TW_PRODUCTS'];
 page_head('TydalWorks: IT software that keeps you ahead of the swell',
-    'TydalWorks builds IT software for MSPs and IT teams: service desk, remote monitoring, network monitoring, single sign-on, passwords and compliance, each branded as your own.');
+    'TydalWorks builds IT software for MSPs and IT teams: service desk, e-signatures, remote monitoring, network monitoring, single sign-on, passwords and compliance, each branded as your own.');
 ?>
 <section class="hero">
   <div class="wrap hero-in">
     <div class="hero-copy">
       <p class="eyebrow">IT software for MSPs and IT teams</p>
       <h1>IT software that keeps you ahead of the swell.</h1>
-      <p class="lead">Ten products that work as one: service desk, monitoring, identity and security, all under your clients' brand, not ours.</p>
+      <p class="lead">Eleven products that work as one: service desk, monitoring, identity and security, all under your clients' brand, not ours.</p>
       <div class="actions">
         <a class="btn btn-primary btn-lg" href="<?= TW_TRIAL ?>">Start free trial</a>
         <a class="btn btn-ghost btn-lg" href="<?= page_url('products') ?>">Explore the suite</a>
@@ -20,7 +20,7 @@ page_head('TydalWorks: IT software that keeps you ahead of the swell',
         <li>One sign-in across every product</li>
       </ul>
     </div>
-    <div class="suite" aria-hidden="true">
+    <div class="suite" aria-hidden="true" style="--n:<?= count($P) - 1 ?>">
       <span class="ripple"></span><span class="ripple" style="--d:1"></span><span class="ripple" style="--d:2"></span>
       <div class="suite-hub"><img src="<?= mark('master', 'dark') ?>" alt=""></div>
       <?php $i = 0; foreach ($P as $s => $p): if ($s === 'hub') continue; ?>

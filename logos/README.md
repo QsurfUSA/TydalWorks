@@ -1,12 +1,13 @@
 # TydalWorks brand: logos for every product
 
-The master copy of the TydalWorks brand kit (v3, Dec 13, 2026). Every product has its own folder under `logos/`, which the website serves as-is at `https://tydalworks.com/logos/<product>/...` (don't move or rename these files: links depend on them). Product repos copy their own folder from here; this repo stays the source. Colors, the brand guide and the product family sheet are in `../brand/`.
+The master copy of the TydalWorks brand kit (v4.2, Dec 14, 2026; full notes in `../brand/brand-kit-README.md`). Every product has its own folder under `logos/`, which the website serves as-is at `https://tydalworks.com/logos/<product>/...` (don't move or rename these files: links depend on them). Product repos copy their own folder from here; this repo stays the source. Colors, the brand guide and the product family sheet are in `../brand/`.
 
 | Product | Folder | What it is |
 |---|---|---|
 | TydalWorks (company) | `logos/master/` | Master mark: five bars, no symbol. Footers and "Powered by TydalWorks" |
 | Hub | `logos/hub/` | |
 | Desk | `logos/desk/` | Help desk |
+| Sign | `logos/sign/` | Document signing & e-signatures (added in v4.2); also has `animation/` |
 | Nodes | `logos/nodes/` | RMM |
 | Token | `logos/token/` | Authenticator app (formerly "Authenticator"); also has `animation/` |
 | ID | `logos/id/` | |
@@ -23,6 +24,10 @@ The master copy of the TydalWorks brand kit (v3, Dec 13, 2026). Every product ha
 - `TydalWorks-<Product>-favicon.ico`
 - `PNG/`: ocean, dark and app-icon at 64, 128, 256, 512, 1024 px
 - `lockups/`: the mark with "TydalWorks <Product>" beside it (Option B: "Tydal" in ink, "Works" in teal, product name in ink), `-ocean.svg` for light backgrounds, `-dark.svg` for dark, plus `lockups/PNG/` at 128 and 512 px tall. Not in `master/`.
+
+## Sign animation (`logos/sign/animation/`)
+- `TydalWorks-Sign-sign-{ocean,dark}.svg`: the pen writes the signature and settles into the logo (3.0 s, plays once); `-loop.svg` for previews
+- `Video/` (MP4, GIF); details in `animation/README.md`
 
 ## Token animation (`logos/token/animation/`)
 - `TydalWorks-Token-lock-{ocean,dark}.svg`: plays once on the launch splash, before the Token screen opens

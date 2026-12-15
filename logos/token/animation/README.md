@@ -38,8 +38,8 @@ Dark = Deep Navy background; ocean = light backgrounds (White or Foam).
 
 ## Geometry (64 x 64 grid)
 - Gap cut around the key: 2 units (the static logo uses 2.5), only up to the keyhole bar, so the keyhole is never cut away.
-- Keyhole enlarged so the key fits: round part r 3.2 (logo: 2.4), slot 3.8 wide down to y 48 (logo: 2.8 wide to y 46.5). Filled Deep Navy #0B2540 on light and dark.
-- Key shaft 6.4 thick, the same as the keyhole's round part (logo: 4.5); the round end and teeth stay 4.5.
+- Key and keyhole are the Token logo's own: key stroke 4.5, keyhole round part r 2.4 with a slot 2.8 wide down to y 46.5. The keyhole is filled Deep Navy #0B2540 on light and dark, and it rises with its bar.
+- When the key goes in, the keyhole fills with the key's color top to bottom.
 
 ## Notes for the app
 - Reduced motion: the SVGs jump straight to their end state when the device asks for reduced motion. Skip the haptic too.
