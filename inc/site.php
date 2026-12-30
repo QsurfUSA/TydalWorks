@@ -6,6 +6,7 @@ $GLOBALS['TW_BASE']    = $GLOBALS['TW_BASE'] ?? '/';     // prefix for every sit
 $GLOBALS['TW_PRETTY']  = $GLOBALS['TW_PRETTY'] ?? true;  // /products/desk/ (live) or products/desk/index.html (preview)
 $GLOBALS['TW_PRODUCTS'] = require __DIR__ . '/products.php';
 require_once __DIR__ . '/company.php';
+require_once __DIR__ . '/consent.php';
 
 const TW_SIGNIN  = 'https://desk.tydalworks.com/find';
 const TW_TRIAL   = 'https://desk.tydalworks.com/signup';
@@ -29,8 +30,8 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
 // Link to a file or page on this site, e.g. u('logos/master/TydalWorks-Master-ocean.svg').
 function u(string $path = ''): string {
     $path = ltrim($path, '/');
-    // Images and stylesheets get ?v=<file time>, so a changed logo reaches browsers and Cloudflare at once.
-    if (preg_match('/\.(svg|png|ico|css)$/', $path)) {
+    // Images, stylesheets and scripts get ?v=<file time>, so a changed logo reaches browsers and Cloudflare at once.
+    if (preg_match('/\.(svg|png|ico|css|js)$/', $path)) {
         $f = dirname(__DIR__) . '/' . $path;
         if (is_file($f)) return $GLOBALS['TW_BASE'] . $path . '?v=' . filemtime($f);
     }
@@ -182,9 +183,12 @@ function page_foot(): void { $P = $GLOBALS['TW_PRODUCTS']; $c = tw_company(); ?>
   </div>
   <div class="wrap foot-base">
     <span>© <?= date('Y') ?> <?= e($c['name']) ?>. All rights reserved.</span>
-    <span class="foot-legal"><a href="<?= TW_TERMS ?>">Terms of Service</a><a href="<?= TW_PRIVACY ?>">Privacy Policy</a><a href="<?= TW_SIGNIN ?>">Sign in</a></span>
+    <span class="foot-legal"><a href="<?= TW_TERMS ?>">Terms of Service</a><a href="<?= TW_PRIVACY ?>">Privacy Policy</a><button type="button" data-cookie-settings>Cookie settings</button><a href="<?= TW_SIGNIN ?>">Sign in</a></span>
   </div>
 </footer>
+<?php cookie_notice(); ?>
+<script src="<?= asset('assets/insights-load.js') ?>" data-site="9"></script>
+<script src="<?= asset('assets/consent.js') ?>"></script>
 </body>
 </html>
 <?php }
