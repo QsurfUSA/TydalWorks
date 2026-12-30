@@ -334,3 +334,25 @@ h2 .wm{font-size:inherit}
 @keyframes tw-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 .ripple{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;margin:-17% 0 0 -17%;border-radius:50%;border:1.5px solid var(--tw-crest);opacity:0;pointer-events:none;animation:tw-ripple 6s ease-out infinite;animation-delay:calc(var(--d,0) * 2s)}
 @keyframes tw-ripple{0%{transform:scale(.9);opacity:.45}100%{transform:scale(2.6);opacity:0}}
+
+/* Cookie notice (inc/consent.php) */
+.tw-cookie[hidden],.tw-cookie-modal[hidden]{display:none}
+.tw-cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;display:flex;justify-content:center;pointer-events:none}
+.tw-cookie-bar{pointer-events:auto;width:100%;max-width:980px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;padding:16px 20px;background:var(--tw-white);border:1px solid var(--tw-mist);border-radius:16px;box-shadow:0 24px 60px -20px rgba(11,37,64,.45)}
+.tw-cookie-bar p{flex:1 1 380px;margin:0;font-size:.92rem;color:var(--tw-slate)}
+.tw-cookie-bar b,.tw-cookie-row b{color:var(--tw-deep-navy)}
+.tw-cookie-actions{display:flex;flex-wrap:wrap;gap:8px}
+.tw-cookie-actions .btn{min-width:118px;font-family:inherit;cursor:pointer}
+.tw-cookie-modal{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(11,37,64,.6)}
+.tw-cookie-card{width:100%;max-width:560px;max-height:calc(100vh - 32px);overflow:auto;padding:22px 24px;background:var(--tw-white);border-radius:18px}
+.tw-cookie-card p{color:var(--tw-slate);font-size:.95rem}
+.tw-cookie-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.tw-cookie-head h2{margin:0;font-size:1.3rem}
+.tw-cookie-x{width:44px;height:44px;border:0;background:none;font-size:1.7rem;line-height:1;color:var(--tw-slate);cursor:pointer}
+.tw-cookie-row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--tw-mist)}
+.tw-cookie-row span{display:block;font-size:.9rem;color:var(--tw-slate)}
+.tw-cookie-row input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--tw-tide-teal)}
+.tw-cookie-card .tw-cookie-actions{justify-content:flex-end;padding-top:16px;border-top:1px solid var(--tw-mist)}
+.foot-legal button{padding:0;border:0;background:none;font:inherit;cursor:pointer}
+@media (max-width:600px){.tw-cookie-actions{width:100%}.tw-cookie-actions .btn{flex:1 1 40%;min-width:0;padding:11px 12px}}
+@media print{.tw-cookie,.tw-cookie-modal{display:none}}

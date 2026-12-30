@@ -2,7 +2,7 @@
 
 > Start here in any new session (see `CLAUDE.md`). This file lives in the repo so work can continue from any computer.
 >
-> **Last updated:** 2026-12-15 (company lockup added in `logos/master/lockups/`)
+> **Last updated:** 2026-12-30 (cookie notice and TydalWorks Insights)
 
 ## 1. What this is
 The public company site for **TydalWorks**, Aubre's SaaS company (IT service management for MSPs and IT teams). It introduces the product family and sends people to the products themselves (Desk today at desk.tydalworks.com).
@@ -52,6 +52,7 @@ After that, each approved change is merged to `main` and pulled on the server (o
 - Delete `~/tydalworks.com-old-desk` once it is no longer needed as a rollback (owner's call).
 
 ## 6. Session log
+- **2026-12-30:** Cookie notice, "Cookie settings" in the footer and TydalWorks Insights (website 9), which loads only after Accept and only on tydalworks.com. It must go live after Desk's Privacy Policy update. The notice lists only the cookies this site has (necessary and analytics). Never widen `tw_consent` to all of tydalworks.com: client workspaces live under that name.
 - **2026-12-15:** Kit v4.3's new Sign and Token app icons were stuck in Cloudflare's cache (same file names); purged, and every image link now carries `?v=<file time>`.
 - **2026-12-15:** Brand pass against the kit: product descriptors use the kit's "Covers" wording; marks shown below 32 px use the app icon (`app_icon()`); Sign's product page shows its signing animation (`anim` in `inc/products.php`).
 - **2026-12-14:** Brand kit v4.2 added: official Sign mark, lockups and animation (`logos/sign/`), updated Token files, product family sheet with Sign, kit README in `brand/brand-kit-README.md`. Sign added to `inc/products.php` (Service management, live, linking to https://sign.tydalworks.com/); the home dial spaces icons by product count. `brand/TydalWorks-Brand-Guide.pdf` is still the v3 guide.
