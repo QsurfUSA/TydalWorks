@@ -7,7 +7,7 @@ page_head('Products · TydalWorks', 'Every TydalWorks product: Desk, Sign, Flow,
   <div class="wrap">
     <p class="eyebrow">Products</p>
     <h1>Everything your IT team runs on</h1>
-    <p class="lead">Eleven products in four groups. Use one on its own or bring them together under one account.</p>
+    <p class="lead">Twelve products in four groups. Use one on its own or bring them together under one account.</p>
     <nav class="chips" aria-label="Product groups">
       <?php foreach (by_category() as $cat => $slugs): ?><a href="#<?= e($cat) ?>"><?= e(tw_categories()[$cat][0]) ?></a><?php endforeach; ?>
     </nav>

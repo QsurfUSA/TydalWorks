@@ -2,7 +2,7 @@
 
 > Start here in any new session (see `CLAUDE.md`). This file lives in the repo so work can continue from any computer.
 >
-> **Last updated:** 2026-12-30 (cookie notice and TydalWorks Insights)
+> **Last updated:** 2026-12-31 (TydalWorks Insights added to the site)
 
 ## 1. What this is
 The public company site for **TydalWorks**, Aubre's SaaS company (IT service management for MSPs and IT teams). It introduces the product family and sends people to the products themselves (Desk today at desk.tydalworks.com).
@@ -17,7 +17,7 @@ The same repo is the **master brand kit**: `logos/<product>/` for every product 
 - **Colors** come from `brand/colors/tydalworks-colors.css`; fonts are Space Grotesk and Inter from Google Fonts.
 - **Plain PHP**, no framework, database, config file or build step. All product content is in `inc/products.php`.
 - **Tagline:** "IT software that keeps you ahead of the swell." (from the product family sheet).
-- **Pages:** home, Products, Solutions, Pricing, Security, About, Contact, ten product pages, 404, `/sitemap.xml`. Product cards show "Explore <Product>" and products are grouped by category (Service management, Monitoring & management, Identity & security, Platform) instead of an "Available now" label.
+- **Pages:** home, Products, Solutions, Pricing, Security, About, Contact, twelve product pages, 404, `/sitemap.xml`. Product cards show "Explore <Product>" and products are grouped by category (Service management, Monitoring & management, Identity & security, Platform) instead of an "Available now" label.
 - **Pricing page shows no prices.** Prices live in the platform admin; the page explains per-technician billing and links to `desk.tydalworks.com/pricing`. The plan lists on the page (what is included or an add-on per plan) are a draft for Aubre to check.
 - **Terms, privacy and the contact form** link to Desk (`/terms`, `/privacy`, `/contact`); no copies here.
 - **Product status (Aubre, 2026-12-13):** build with every product available; he decides before go-live which ones to switch to `soon` in `inc/products.php`. Available products link to their own site (`url`, default `https://<slug>.tydalworks.com/`); Desk also has trial and sign-in links to desk.tydalworks.com. `soon` shows "Coming soon" plus an email to sales@.
@@ -52,6 +52,8 @@ After that, each approved change is merged to `main` and pulled on the server (o
 - Delete `~/tydalworks.com-old-desk` once it is no longer needed as a rollback (owner's call).
 
 ## 6. Session log
+- **2026-12-31:** TydalWorks Insights (web analytics) added: `inc/products.php` (Monitoring & management, https://insights.tydalworks.com/, trend animation on its page), the home and Products copy, and a Pricing question, because Insights is priced by actions and not per technician. Go live after the Insights landing page is live, since the product links go there.
+- **2026-12-30:** Brand kit v4.5: Insights logo (trend line through the bars), app icon, PNGs, favicon, lockups and trend animation in `logos/insights/`; the product family sheet shows 12 products.
 - **2026-12-30:** Cookie notice, "Cookie settings" in the footer and TydalWorks Insights (website 9), which loads only after Accept and only on tydalworks.com. It must go live after Desk's Privacy Policy update. The notice lists only the cookies this site has (necessary and analytics). Never widen `tw_consent` to all of tydalworks.com: client workspaces live under that name.
 - **2026-12-15:** Kit v4.3's new Sign and Token app icons were stuck in Cloudflare's cache (same file names); purged, and every image link now carries `?v=<file time>`.
 - **2026-12-15:** Brand pass against the kit: product descriptors use the kit's "Covers" wording; marks shown below 32 px use the app icon (`app_icon()`); Sign's product page shows its signing animation (`anim` in `inc/products.php`).
@@ -62,6 +64,6 @@ After that, each approved change is merged to `main` and pulled on the server (o
 - **2026-12-14:** Added `deploy/post-deploy.sh` and blocked `/deploy/` for the qsvr1 deploy runner.
 - **2026-12-14:** Merged PR #4 (closed #1 to #3). Switched tydalworks.com to this repo (see §4).
 - **2026-12-13 (late):** Full site: products menu and phone menu, Products/Solutions/Pricing/Security/About/Contact pages, richer product pages (tagline, six features, works-with, FAQ), category labels instead of "Available now", sitemap and robots, SEO tags. First preview saved on branch `site-v1b-preview-1`.
-- **2026-12-13:** Removed the hardcoded location; footer name, phone, address and emails now come from the platform admin's Company details (`inc/company.php`). All ten products set to available (Aubre decides before go-live). Built the first version of the site on branch `site-v1b`: home page, ten product pages, 404, `.htaccess`, preview builder. Moved the logo index from `README.md` to `logos/README.md`; new top README; added this file and `CLAUDE.md`.
+- **2026-12-13:** Removed the hardcoded location; footer name, phone, address and emails now come from the platform admin's Company details (`inc/company.php`). All ten products set to available (Aubre decides before go-live). Built the first version of the site on branch `site-v1b`: home page, twelve product pages, 404, `.htaccess`, preview builder. Moved the logo index from `README.md` to `logos/README.md`; new top README; added this file and `CLAUDE.md`.
 - **2026-12-15:** Brand kit v4.3. Token and Sign app icons (SVG, PNG 64 to 1024) and favicons redrawn with the logo centered in the tile at 125%, because their logos are wide and short and looked small next to the other products. Logos and lockups unchanged. About page image description now lists Sign.
 - **2026-12-15:** Company lockup added: `logos/master/lockups/` (master mark + "TydalWorks", light and dark, SVG and PNG 128 and 512 px tall). Files only; the site header is unchanged.

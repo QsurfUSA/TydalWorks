@@ -11,7 +11,7 @@ function tw_categories(): array
 {
     return [
         'service'  => ['Service management', 'Run requests, changes and assets from one desk.'],
-        'ops'      => ['Monitoring & management', 'Watch every device and network, and fix problems remotely.'],
+        'ops'      => ['Monitoring & management', 'Watch every device, network and website, and fix problems remotely.'],
         'security' => ['Identity & security', 'Sign-in, passwords, two-step and compliance in one place.'],
         'platform' => ['Platform', 'One view across the whole suite.'],
     ];
@@ -116,6 +116,27 @@ return [
             ['Does it replace Nodes?', 'No. Nodes looks after endpoints; Pulse watches the network between them. They work best together.'],
         ],
         'pairs' => ['nodes', 'desk', 'atlas'],
+    ],
+    'insights' => [
+        'name' => 'Insights', 'category' => 'ops', 'status' => 'live',
+        'url' => 'https://insights.tydalworks.com/',
+        'short' => 'Web analytics',
+        'anim' => 'logos/insights/animation/TydalWorks-Insights-trend-dark.svg',
+        'tagline' => 'See what moves your website.',
+        'lead' => 'See who visits your websites, where they came from and what they did next, with what changed told in one plain sentence.',
+        'features' => [
+            ['What changed', 'Every day opens with one sentence about your visits and what moved them.'],
+            ['Where visits come from', 'Search, social, campaigns, other sites and AI assistants, followed through to the result.'],
+            ['Goals and journeys', 'See how many people finish each step, and where the rest give up.'],
+            ['Heatmaps and replays', 'See where people click and watch a visit happen, with everything typed kept hidden.'],
+            ['Alerts and reports', 'Get an email when a number moves, or a summary every week.'],
+            ['Privacy built in', 'IP addresses are shortened before they are saved, and it can wait for consent or run without cookies.'],
+        ],
+        'faq' => [
+            ['How is Insights priced?', 'By the actions on your websites each month, such as page views and downloads, not per technician. Prices are on insights.tydalworks.com.'],
+            ['Can I look after several clients?', 'Yes. Each client gets their own account and sees only their own websites, and you switch between them with one sign-in.'],
+        ],
+        'pairs' => ['desk', 'pulse', 'hub'],
     ],
     'id' => [
         'name' => 'ID', 'category' => 'security', 'status' => 'live',

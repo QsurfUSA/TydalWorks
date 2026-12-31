@@ -56,6 +56,7 @@ $plans = [
     <?php faq_list([
         ['Who counts as a technician?', 'Anyone on your team who works requests. Requesters, approvers and portal users are free.'],
         ['Do you offer bundles across products?', 'Yes. Talk to sales about pricing for more than one product or for MSPs with many clients.'],
+        ['How is Insights priced?', 'By the actions on your websites each month, not per technician. Plans and prices are on insights.tydalworks.com.'],
         ['Which payment methods do you take?', 'Major credit cards. Larger accounts can ask about paying by invoice.'],
         ['What happens when the trial ends?', 'Your workspace is paused until you choose a plan. Choose one at any time to pick up where you left off.'],
     ]); ?>
