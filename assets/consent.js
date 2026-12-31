@@ -1,5 +1,7 @@
 /* Cookie notice and settings. Same choice as the other TydalWorks products: the cookie "tw_consent", kept 180 days on
-   this host only. Other scripts can use twConsent.has('analytics') or listen for the "tw:consent" event. */
+   this host only. Other scripts can use twConsent.has('analytics') or listen for the "tw:consent" event.
+   TydalWorks Insights runs in basic mode (page views, no cookie) until a choice: Accept sends allowAll,
+   Reject or a Global Privacy Control signal sends stopAll. */
 (function () {
   'use strict';
   var bar = document.getElementById('twCookie'), panel = document.getElementById('twCookiePanel');
@@ -11,13 +13,14 @@
     try { var v = JSON.parse(decodeURIComponent(m[1])); return v && v.v === 1 ? v : null; } catch (e) { return null; }
   }
   var state = read();
+  function insights(on) { window._ti = window._ti || []; window._ti.push([on && !gpc ? 'allowAll' : 'stopAll']); }
   function allowed() { return !gpc && !!(state && state.analytics === true); }
   function write(analytics) {
     state = { v: 1, at: new Date().toISOString().slice(0, 10), preferences: false, analytics: !!analytics && !gpc, marketing: false };
     document.cookie = 'tw_consent=' + encodeURIComponent(JSON.stringify(state)) + ';path=/;max-age=' + (180 * 86400) + ';SameSite=Lax' + (location.protocol === 'https:' ? ';Secure' : '');
     bar.hidden = true; close();
     document.dispatchEvent(new CustomEvent('tw:consent', { detail: Object.assign({}, state) }));
-    if (window.insightsConsent) window.insightsConsent(state.analytics);
+    insights(state.analytics);
   }
   function open() { opener = document.activeElement; box.checked = allowed(); panel.hidden = false; panel.querySelector('[data-tw=close]').focus(); }
   function close() { if (panel.hidden) return; panel.hidden = true; if (opener && opener.focus) opener.focus(); }
@@ -39,7 +42,8 @@
     else if (!e.shiftKey && document.activeElement === end) { e.preventDefault(); first.focus(); }
   });
   // A browser that sends Global Privacy Control has already said no, so it isn't asked.
-  if (gpc) { box.disabled = true; if (window.insightsConsent) window.insightsConsent(false); }
-  else if (state) { if (window.insightsConsent) window.insightsConsent(state.analytics === true); }
-  else bar.hidden = false;
+  // A saved choice (or Global Privacy Control) already reached Insights before it loaded: assets/insights-choice.js.
+  if (gpc) box.disabled = true;
+  else if (!state) bar.hidden = false; // no choice yet: Insights keeps to basic counting
+
 })();
