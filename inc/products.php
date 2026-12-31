@@ -99,7 +99,7 @@ return [
         'pairs' => ['desk', 'pulse', 'atlas'],
     ],
     'pulse' => [
-        'name' => 'Pulse', 'category' => 'ops', 'status' => 'live',
+        'name' => 'Pulse', 'category' => 'ops', 'status' => 'soon',
         'short' => 'Network monitoring',
         'tagline' => 'Hear the network before users do.',
         'lead' => 'Know the moment a link, switch or site goes quiet, with alerts that point to the cause and history that proves your SLAs.',
@@ -158,7 +158,7 @@ return [
         'pairs' => ['token', 'vault', 'hub'],
     ],
     'flow' => [
-        'name' => 'Flow', 'category' => 'service', 'status' => 'live',
+        'name' => 'Flow', 'category' => 'service', 'status' => 'soon',
         'short' => 'Change management',
         'tagline' => 'Changes without surprises.',
         'lead' => 'Plan, approve and roll out changes with a clear trail, so nothing ships by surprise and everyone knows what is happening and when.',
@@ -177,7 +177,7 @@ return [
         'pairs' => ['desk', 'atlas', 'hub'],
     ],
     'atlas' => [
-        'name' => 'Atlas', 'category' => 'service', 'status' => 'live',
+        'name' => 'Atlas', 'category' => 'service', 'status' => 'soon',
         'short' => 'Map of every asset & dependency',
         'tagline' => 'Know what depends on what.',
         'lead' => 'See what you own, where it lives and what depends on it, so you know who is affected before you touch anything.',
@@ -196,7 +196,7 @@ return [
         'pairs' => ['desk', 'flow', 'nodes'],
     ],
     'shield' => [
-        'name' => 'Shield', 'category' => 'security', 'status' => 'live',
+        'name' => 'Shield', 'category' => 'security', 'status' => 'soon',
         'short' => 'Protection & compliance',
         'tagline' => 'Prove you are protected.',
         'lead' => 'Track each client\'s security posture and keep the evidence auditors ask for in one place, ready when they ask.',
