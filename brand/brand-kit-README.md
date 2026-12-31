@@ -3,7 +3,7 @@
 Product marks: Direction D (Vault's wave on every product, the product glyph cut in with a clean gap).
 
 ## What's inside
-- `Marks/<Product>/`: Master, Hub, Desk, Nodes, Pulse, ID, Flow, Atlas, Shield, Vault, Token, Sign
+- `Marks/<Product>/`: Master, Hub, Desk, Nodes, Pulse, ID, Flow, Atlas, Shield, Vault, Token, Sign, Insights
   - `*-ocean.svg`: for light backgrounds
   - `*-dark.svg`: for navy or dark backgrounds (white glyph, lighter bars)
   - `*-app-icon.svg`: rounded navy tile, for app stores, launchers and favicons
@@ -26,6 +26,7 @@ Product marks: Direction D (Vault's wave on every product, the product glyph cut
 | Vault | Password manager | Padlock shackle (no cut) |
 | Token | Authenticator: two-step codes & sign-in approvals (app store name: TydalWorks Token: Authenticator) | Key lying across the wave, teeth down by the tip, stopping just in front of a keyhole cut in bar 4 |
 | Sign | Document signing & e-signatures | Fountain pen finishing a low signature that runs in from the left edge; the bars sit on the signature |
+| Insights | Web analytics | Trend line climbing up through the bars to an arrowhead |
 
 ### Nodes construction (64 x 64 grid, added 2026-12-12)
 - Screen: rounded rect 34 x 19 at (15, 3.5), corner radius 4, stroke 5
@@ -51,6 +52,11 @@ Product marks: Direction D (Vault's wave on every product, the product glyph cut
 - Favicon: the ocean mark (the signature and nib details soften at 16 px; the pen still reads).
 - Animation: `Marks/Sign/Animation/` has the signing animation (pen writes the signature, handle wobbles; 3.0 s, light and dark, SVG, MP4, GIF); see its README.
 
+### Insights construction (64 x 64 grid, added 2026-12-30)
+- Trend line `M5 53 L18 42 L29 47 L46 30` with arrowhead `M38.5 29.5 H46.5 V37.5`, stroke 4.5, round caps and joins.
+- Gap: the line stroked 9.5 (2.5 each side) is cut from Vault's bars, like the other marks. Small pieces of bars 1 and 2 show under the line; that is intended.
+- Animation: `Marks/Insights/Animation/` has the trend animation (bars rise, the line draws up through them, the arrow pops out; 2.6 s, light and dark, SVG, MP4, GIF); see its README.
+
 ## Lockups (mark + name), Option B
 `Lockups/` holds a horizontal lockup for every product, with the text outlined (no font needed): `TydalWorks-<Product>-lockup-ocean.svg` for light backgrounds and `-dark.svg` for navy, plus transparent PNGs at 128 and 512 px tall.
 
@@ -63,7 +69,7 @@ Product marks: Direction D (Vault's wave on every product, the product glyph cut
 - One word space between "TydalWorks" and the product; letter spacing -3%.
 - Text is 28 units tall on the 64-unit mark, baseline at 42.5, starting 14 units after the bars.
 - Teal is only ever on "Works"; the product name is never teal.
-- Products: Desk, Vault, Nodes, ID, Hub, Shield, Atlas, Flow, Pulse, Token, Sign.
+- Products: Desk, Vault, Nodes, ID, Hub, Shield, Atlas, Flow, Pulse, Token, Sign, Insights.
 - Company lockup: `TydalWorks-Master-lockup-{ocean,dark}.svg` (+ PNG 128 and 512 px tall): the master mark with "TydalWorks" only, same type and colors. Text is centred on the master bars (baseline 46.8 instead of 42.5), because the master bars sit lower than the product bars. Use it for the website header, email signatures, invoices and anything that speaks for the company rather than one product.
 
 ## Colors
@@ -92,4 +98,4 @@ Product marks: Direction D (Vault's wave on every product, the product glyph cut
 - Use the ocean version on white or Foam, and the dark version on Deep Navy.
 - Keep clear space around a mark of at least one bar width (1/8 of the mark).
 - Below 32 px, use the app icon (favicon), not the bare mark.
-- **App icon exception (Token and Sign, Dec 15, 2026):** their symbols sit inside the bars, so the logo is wide and short and looked small in the tile. Their app icons (and the favicons made from them) center the logo and draw it at 125% of the other icons' scale (`scale(0.9)` instead of `0.72`). Logos, lockups and everything else keep the shared bars and baseline.
+- **App icon exception (Token, Sign and Insights, Dec 15, 2026; Insights added Dec 30):** their symbols sit inside the bars, so the logo is wide and short and looked small in the tile. Their app icons (and the favicons made from them) center the logo and draw it at 125% of the other icons' scale (`scale(0.9)` instead of `0.72`). Logos, lockups and everything else keep the shared bars and baseline.

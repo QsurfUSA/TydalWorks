@@ -2,14 +2,14 @@
 require_once __DIR__ . '/inc/site.php';
 $P = $GLOBALS['TW_PRODUCTS'];
 page_head('TydalWorks: IT software that keeps you ahead of the swell',
-    'TydalWorks builds IT software for MSPs and IT teams: service desk, e-signatures, remote monitoring, network monitoring, single sign-on, passwords and compliance, each branded as your own.');
+    'TydalWorks builds IT software for MSPs and IT teams: service desk, e-signatures, remote monitoring, network monitoring, web analytics, single sign-on, passwords and compliance, each branded as your own.');
 ?>
 <section class="hero">
   <div class="wrap hero-in">
     <div class="hero-copy">
       <p class="eyebrow">IT software for MSPs and IT teams</p>
       <h1>IT software that keeps you ahead of the swell.</h1>
-      <p class="lead">Eleven products that work as one: service desk, monitoring, identity and security, all under your clients' brand, not ours.</p>
+      <p class="lead">Twelve products that work as one: service desk, monitoring, identity and security, all under your clients' brand, not ours.</p>
       <div class="actions">
         <a class="btn btn-primary btn-lg" href="<?= TW_TRIAL ?>">Start free trial</a>
         <a class="btn btn-ghost btn-lg" href="<?= page_url('products') ?>">Explore the suite</a>

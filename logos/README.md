@@ -1,6 +1,6 @@
 # TydalWorks brand: logos for every product
 
-The master copy of the TydalWorks brand kit (v4.2, Dec 14, 2026; full notes in `../brand/brand-kit-README.md`). Every product has its own folder under `logos/`, which the website serves as-is at `https://tydalworks.com/logos/<product>/...` (don't move or rename these files: links depend on them). Product repos copy their own folder from here; this repo stays the source. Colors, the brand guide and the product family sheet are in `../brand/`.
+The master copy of the TydalWorks brand kit (v4.5, Dec 30, 2026: adds Insights). Every product has its own folder under `logos/`, which the website serves as-is at `https://tydalworks.com/logos/<product>/...` (don't move or rename these files: links depend on them). Product repos copy their own folder from here; this repo stays the source. Colors, the brand guide and the product family sheet are in `../brand/`.
 
 | Product | Folder | What it is |
 |---|---|---|
@@ -8,6 +8,7 @@ The master copy of the TydalWorks brand kit (v4.2, Dec 14, 2026; full notes in `
 | Hub | `logos/hub/` | |
 | Desk | `logos/desk/` | Help desk |
 | Sign | `logos/sign/` | Document signing & e-signatures (added in v4.2); also has `animation/` |
+| Insights | `logos/insights/` | Web analytics (added in v4.5); also has `animation/` |
 | Nodes | `logos/nodes/` | RMM |
 | Token | `logos/token/` | Authenticator app (formerly "Authenticator"); also has `animation/` |
 | ID | `logos/id/` | |
@@ -40,3 +41,7 @@ The master copy of the TydalWorks brand kit (v4.2, Dec 14, 2026; full notes in `
 - Product name next to the mark: "TydalWorks <Product>", with "Works" in Tide Teal #0F766E on light and Crest #2DD4BF on dark.
 - Colors: `brand/colors/tydalworks-colors.css` and `.json`. Full guide: `brand/TydalWorks-Brand-Guide.pdf`. Product family sheet: `brand/overview/`.
 - Don't hotlink from GitHub: copy the folder into the product's own repo.
+
+## Insights animation (`logos/insights/animation/`)
+- `TydalWorks-Insights-trend-{ocean,dark}.svg`: the bars rise, the trend line draws up through them and the arrow pops out (2.6 s, plays once, holds on the logo)
+- `-loop.svg`: looping preview; `Video/` has MP4 and GIF; details in `animation/README.md`
