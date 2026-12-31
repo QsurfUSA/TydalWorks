@@ -72,6 +72,15 @@ function by_category(): array {
     return array_filter($out);
 }
 
+// TydalWorks Insights (website 9) on the live site only: never a preview, a local copy or a client workspace.
+// data-mode="basic" counts page views with no cookie until the visitor chooses; assets/consent.js then sends
+// allowAll (Accept) or stopAll (Reject, or a Global Privacy Control signal).
+function tw_insights_on(): bool {
+    if (PHP_SAPI === 'cli') return false;
+    $host = strtolower(preg_replace('/:\d+$/', '', (string)($_SERVER['HTTP_HOST'] ?? '')));
+    return $host === 'tydalworks.com' || $host === 'www.tydalworks.com';
+}
+
 function page_head(string $title, string $description, string $icon = 'master', string $active = '', string $path = ''): void {
     $c = tw_company(); ?>
 <!DOCTYPE html>
@@ -97,6 +106,9 @@ function page_head(string $title, string $description, string $icon = 'master', 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= asset('brand/colors/tydalworks-colors.css') ?>">
 <link rel="stylesheet" href="<?= asset('assets/site.css') ?>">
+<?php if (tw_insights_on()): ?><script src="<?= asset('assets/insights-choice.js') ?>"></script>
+<script async src="https://insights.tydalworks.com/insights.js" data-site="9" data-mode="basic"></script>
+<?php endif; ?>
 <script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@type' => 'Organization', 'name' => $c['name'], 'url' => 'https://tydalworks.com/', 'logo' => 'https://tydalworks.com/logos/master/PNG/TydalWorks-Master-app-icon-512.png', 'email' => $c['sales']] + ($c['phone'] !== '' ? ['telephone' => $c['phone']] : []), JSON_UNESCAPED_SLASHES) ?></script>
 </head>
 <body>
@@ -187,7 +199,6 @@ function page_foot(): void { $P = $GLOBALS['TW_PRODUCTS']; $c = tw_company(); ?>
   </div>
 </footer>
 <?php cookie_notice(); ?>
-<script src="<?= asset('assets/insights-load.js') ?>" data-site="9"></script>
 <script src="<?= asset('assets/consent.js') ?>"></script>
 </body>
 </html>

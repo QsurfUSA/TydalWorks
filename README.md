@@ -13,7 +13,7 @@ The TydalWorks company website, plus the master TydalWorks brand kit it is built
 | `inc/company.php` | Company name, phone, address and emails, read from admin.tydalworks.com > Company details (via Desk's `/company.json`) and cached in `cache/` |
 | `inc/site.php` | Shared header (products menu, phone menu), footer, helpers, logo paths and links to Desk (trial, sign-in, prices, terms, privacy, contact form) |
 | `inc/consent.php`, `assets/consent.js` | Cookie notice and settings; the choice is the `tw_consent` cookie, 180 days, this host only |
-| `assets/insights-load.js` | Loads TydalWorks Insights (website 9) on tydalworks.com, only while the visitor allows analytics |
+| `tw_insights_on()` in `inc/site.php` | TydalWorks Insights (website 9, tag in `inc/site.php`, live site only) counts page views with no cookie until a choice; Accept sends `allowAll`, Reject or Global Privacy Control sends `stopAll` (`assets/insights-choice.js` applies a saved choice before Insights loads; `assets/consent.js` sends changes) |
 | `assets/site.css` | Site styles (uses the brand color variables) |
 | `logos/` | Brand kit: logos for every product. Served as-is at `https://tydalworks.com/logos/...`; index in `logos/README.md` |
 | `brand/` | Brand colors (`brand/colors/tydalworks-colors.css` is loaded by every page), brand guide and product family sheet |

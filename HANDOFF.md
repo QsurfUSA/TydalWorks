@@ -2,7 +2,7 @@
 
 > Start here in any new session (see `CLAUDE.md`). This file lives in the repo so work can continue from any computer.
 >
-> **Last updated:** 2026-12-31 (TydalWorks Insights added to the site)
+> **Last updated:** 2026-12-31 (Insights basic counting before a cookie choice)
 
 ## 1. What this is
 The public company site for **TydalWorks**, Aubre's SaaS company (IT service management for MSPs and IT teams). It introduces the product family and sends people to the products themselves (Desk today at desk.tydalworks.com).
@@ -52,6 +52,7 @@ After that, each approved change is merged to `main` and pulled on the server (o
 - Delete `~/tydalworks.com-old-desk` once it is no longer needed as a rollback (owner's call).
 
 ## 6. Session log
+- **2026-12-31:** TydalWorks Insights now uses the standard tag with `data-mode="basic"` (website 9) in the shared `<head>` (`inc/site.php`), so every page is counted: before a cookie choice, page views only with no cookie; Accept sends `allowAll` (same visit continues, `_ti_id.9` cookie); Reject, Analytics turned off, or a Global Privacy Control signal sends `stopAll` (nothing counted, cookie removed). `assets/insights-choice.js` (loaded just before the tag) applies a saved choice before Insights starts, so a returning visitor who rejected is never counted; `assets/consent.js` sends later changes. `assets/insights-load.js` (consent-only loading) is gone. Tag only on tydalworks.com / www (`tw_insights_on()`), never on a preview, local copy or client workspace; `/sitemap.xml` is not a page and has none. Cookie notice wording explains basic counting. Goes live only after Desk's Privacy Policy update (QsurfUSA/TydalWorksDesk, branch `privacy/insights-basic-counting`). Checked in Chromium with the real `insights.js` and captured hits: no choice, Accept, Reject, GPC, and turning Analytics off later.
 - **2026-12-31:** TydalWorks Insights (web analytics) added: `inc/products.php` (Monitoring & management, https://insights.tydalworks.com/, trend animation on its page), the home and Products copy, and a Pricing question, because Insights is priced by actions and not per technician. Go live after the Insights landing page is live, since the product links go there.
 - **2026-12-30:** Brand kit v4.5: Insights logo (trend line through the bars), app icon, PNGs, favicon, lockups and trend animation in `logos/insights/`; the product family sheet shows 12 products.
 - **2026-12-30:** Cookie notice, "Cookie settings" in the footer and TydalWorks Insights (website 9), which loads only after Accept and only on tydalworks.com. It must go live after Desk's Privacy Policy update. The notice lists only the cookies this site has (necessary and analytics). Never widen `tw_consent` to all of tydalworks.com: client workspaces live under that name.
